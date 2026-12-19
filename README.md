@@ -1,6 +1,6 @@
 # temp-over-years
 
-Deep time: an interactive app for exploring Earth's average temperature over the last 485 million years.
+Deep time: a mobile-first explainer of Earth's average temperature over the last 485 million years, with a swipeable timeline, ice-age and thermometer-era graphs, a CO₂ chart and a fact-check of a viral reel.
 
 Live site: https://noamari.github.io/temp-over-years/
 

@@ -4,122 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deep time temperature</title>
-<meta name="description" content="Earth's temperature over 485 million years: an interactive explainer with a swipeable timeline, ice-age cycles, today's warming, CO2 and a fact-check of a viral reel.">
+<meta name="description" content="Earth's temperature over 485 million years, explained: a guided tour, a swipeable timeline, Earth's history as one day, ice ages, today's warming, CO2 and a fact-check of a viral reel.">
 <meta name="theme-color" content="#0a0e13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0e13;--bg2:#10161d;--ink:#f3f5f7;--ink2:rgba(243,245,247,.74);--ink3:rgba(243,245,247,.55);--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.05);--hot:#ff5a4a;--cold:#5aaeff;--sky:#0f3a66}
+:root{color-scheme:dark;--bg:#0a0e13;--ink:#f3f5f7;--ink2:rgba(243,245,247,.75);--ink3:rgba(243,245,247,.56);--line:rgba(255,255,255,.11);--card:#121921;--card2:#18212b;--hot:#ff5a4a;--cold:#5aaeff;--sky:#0f3a66}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:68px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:70px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.06}
-h2{font-size:clamp(30px,8vw,46px);max-width:19ch}
-p{margin:0}
-a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(28px,7.6vw,44px);max-width:20ch}
+p{margin:0}a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:6px}
-.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
-.band{padding-block:clamp(56px,9vw,104px);border-top:1px solid var(--line)}
-.lede{font-size:17px;color:var(--ink2);max-width:60ch;margin-top:14px}
-.num{font-variant-numeric:tabular-nums lining-nums}
+:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(56px,9vw,100px);border-top:1px solid var(--line)}
 .kick{color:var(--hot);font-weight:700;font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:7px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lede{font-size:17px;color:var(--ink2);max-width:58ch;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:24px}
+.how{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink2);background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:14px;line-height:1.5}
+.how i{color:var(--cold);font-size:18px;flex:none;margin-top:1px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card2)}
+.btn.p{background:#fff;color:#0b0f14;border-color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:20;background:rgba(10,14,19,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
-.tb{display:flex;align-items:center;gap:10px;height:58px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;text-decoration:none;flex:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,14,19,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;gap:8px;height:58px}
+.logo{display:flex;align-items:center;gap:7px;font-weight:800;font-size:16px;text-decoration:none;flex:none}
 .logo i{font-size:22px;color:var(--hot)}
-.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 16px),transparent);padding-inline:8px}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;padding-inline:6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 14px),transparent)}
 .nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink2);padding:8px 11px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;color:var(--ink3);padding:0 11px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
 .nav a[aria-current=true]{background:rgba(255,255,255,.12);color:var(--ink)}
-.seg{display:flex;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
-.seg button{border:0;background:none;min-width:42px;min-height:36px;border-radius:9px;font-weight:800;font-size:14px;color:var(--ink2)}
+.seg{display:flex;background:#000;border:1px solid var(--line);border-radius:12px;padding:3px;flex:none}
+.seg button{border:0;background:none;min-width:40px;min-height:36px;border-radius:9px;font-weight:800;font-size:14px;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:#fff;color:#0b0f14}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cold),var(--hot))}
 </style>
 <header class="top">
 <div class="wrap tb">
-<a class="logo" href="#overview" aria-label="Deep time, back to top"><i class="ti ti-temperature-sun" aria-hidden="true"></i><span>Deep time</span></a>
-<nav class="nav" id="nav" aria-label="Sections"><a href="#explore">Explore</a><a href="#ice">Ice ages</a><a href="#now">Today</a><a href="#co2">CO₂</a><a href="#check">Fact check</a><a href="#sources">Sources</a></nav>
+<a class="logo" href="#top" aria-label="Deep time, back to top"><i class="ti ti-temperature-sun" aria-hidden="true"></i><span>Deep time</span></a>
+<nav class="nav" id="nav" aria-label="Sections"><a href="#tour">Tour</a><a href="#explore">Explore</a><a href="#day">One day</a><a href="#ice">Ice ages</a><a href="#now">Today</a><a href="#co2">CO₂</a><a href="#check">Fact check</a><a href="#terms">Terms</a></nav>
 <div class="seg" role="group" aria-label="Temperature unit"><button id="uC" aria-pressed="true">°C</button><button id="uF" aria-pressed="false">°F</button></div>
 </div>
 <div class="prog" id="prog"></div>
 </header>
 
 <style>
-.hero{padding-bottom:clamp(48px,8vw,88px)}
-.stripes{display:flex;height:clamp(200px,36vh,360px);width:100%}
-.stripes button{flex:1;border:0;padding:0;border-radius:0;min-width:0}
-.stripes button:hover{filter:brightness(1.15)}
-.slab{position:relative;height:40px;font-size:13px;font-weight:700;color:var(--ink2)}
-.slab span{position:absolute;top:8px;white-space:nowrap;display:flex;align-items:center;gap:5px}
-.slab span::before{content:"";width:1px;height:12px;background:var(--ink3);position:absolute;top:-8px;left:0}
-.slab .r::before{left:auto;right:0}
-.hero h1{font-size:clamp(38px,10.5vw,64px);max-width:16ch;margin-top:18px}
+.stripes{display:flex;height:clamp(190px,34vh,340px)}
+.stripes button{flex:1;border:0;padding:0;border-radius:0}
+.legend{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:13px;font-weight:700;color:var(--ink2)}
+.legend .sc{flex:1;height:8px;border-radius:99px}
+.cap{font-size:14px;color:var(--ink3);margin-top:8px}
+.hero h1{font-size:clamp(36px,10vw,62px);max-width:16ch;margin-top:26px;line-height:1.04}
 .hero h1 em{font-style:normal;color:var(--hot)}
-.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
-.kf b{display:block;font-size:clamp(22px,6.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px}
+.kf b{display:block;font-size:clamp(21px,6.2vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .kf span{display:block;font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.35}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line)}
-.btn.p{background:#fff;color:#0b0f14;border-color:#fff}
 </style>
-<section id="overview" class="hero" aria-labelledby="h1">
-<div class="stripes" id="stripes" aria-label="Warming stripes for 485 million years: one stripe per geologic stage, blue for cold, red for hot. Tap a stripe to explore it."></div>
+<section id="top" class="hero" aria-labelledby="h1" style="padding-bottom:clamp(48px,8vw,88px)">
+<div class="stripes" id="stripes" aria-label="Warming stripes: one stripe per slice of geologic time, from 485 million years ago on the left to today on the right. Tap a stripe to explore it."></div>
 <div class="wrap">
-<div class="slab" id="slab" aria-hidden="true"></div>
+<div class="legend num" aria-hidden="true"><span id="lg0">11°C</span><span class="sc" id="lgsc"></span><span id="lg1">36°C</span></div>
+<p class="cap">Each stripe is one slice of geologic time, 485 million years ago on the left, today on the right. Blue is colder, red is hotter. Tap one.</p>
 <h1 id="h1">Earth has been far hotter before. <em>What's new is the speed.</em></h1>
-<p class="lede">Over 485 million years, the planet's average temperature swung between hothouse and ice age, mostly over millions of years. Today's warming took about 150 years.</p>
+<p class="lede">The planet has swung between hothouse and ice age many times, usually over millions of years. The warming since 1850 took about 150.</p>
 <div class="kf num">
 <div><b id="hf1">11–36°C</b><span>range over 485 million years</span></div>
 <div><b id="hf2">15.1°C</b><span>global average in 2025</span></div>
-<div><b id="hf3">+1.4°C</b><span>above the 1850–1900 average</span></div>
+<div><b id="hf3">+1.4°C</b><span>since the late 1800s</span></div>
 </div>
-<div class="ctas"><a class="btn p" href="#explore"><i class="ti ti-hand-finger-right" aria-hidden="true"></i>Explore the timeline</a><a class="btn" href="#check"><i class="ti ti-circle-check" aria-hidden="true"></i>Is the viral reel real?</a></div>
+<div class="ctas"><a class="btn p" href="#tour"><i class="ti ti-player-play" aria-hidden="true"></i>Start the 2-minute tour</a><a class="btn" href="#check"><i class="ti ti-circle-check" aria-hidden="true"></i>Is the viral reel real?</a></div>
 </div>
 </section>
 
 <style>
-.dev{margin-top:26px;border-radius:28px;overflow:hidden;background-color:var(--sky);background-image:linear-gradient(180deg,rgba(10,14,19,0) 0%,rgba(10,14,19,.45) 60%,rgba(10,14,19,.8) 100%);border:1px solid var(--line);transition:background-color .8s ease}
-.dv{padding:18px 18px 4px}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-height:46px;padding-bottom:6px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
-.chip[aria-current=true]{background:#fff;color:#0b0f14;border-color:#fff}
-.kp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink2);margin-top:10px}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(255,90,74,.22);color:#ffd2cc;border:1px solid rgba(255,120,100,.45)}
-.tag[hidden]{display:none}
-.big{font-size:clamp(54px,15vw,92px);line-height:.96;letter-spacing:-.04em;margin:6px 0 0}
-.unit{display:block;font-size:clamp(19px,5.2vw,26px);letter-spacing:-.01em;margin-top:6px}
-.dsub{font-size:15px;color:var(--ink2);margin-top:6px}
+.tour{position:relative;overflow:hidden;background-color:var(--tsky,#0f3a66);background-image:linear-gradient(180deg,rgba(10,14,19,.1),rgba(10,14,19,.75));transition:background-color .6s ease;touch-action:pan-y}
+.tdots{display:flex;gap:6px;align-items:center}
+.tdots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center}
+.tdots button::after{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3)}
+.tdots button[aria-current=true]::after{width:20px;border-radius:99px;background:#fff}
+.tcount{margin-left:auto;font-size:14px;font-weight:700;color:var(--ink2)}
+.tsvg{display:block;width:100%;margin-top:6px}
+.tdate{font-size:15px;font-weight:700;color:var(--ink2);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttitle{font-size:clamp(26px,7vw,36px);margin-top:4px}
+.trow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px;min-height:44px}
+.ttemp{font-size:clamp(34px,9vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.tchg{font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(0,0,0,.3);white-space:nowrap}
+.ttext{font-size:16px;line-height:1.55;margin-top:10px;min-height:7.8em;color:var(--ink)}
+.tnav{display:flex;gap:10px;margin-top:14px}
+.tnav .btn{flex:1}
+.tlink{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:700;color:var(--ink2);background:none;border:0;padding:6px 0;min-height:40px}
 </style>
-<section id="explore" class="band" aria-labelledby="h-ex">
+<section id="tour" class="band" aria-labelledby="h-tour">
 <div class="wrap">
-<div class="kick"><i class="ti ti-hand-move" aria-hidden="true"></i>Interactive timeline</div>
-<h2 id="h-ex">Swipe through 485 million years</h2>
-<p class="lede">Each bar is one geologic stage. Drag the timeline and the date, temperature, CO₂ and story update as you go. The colour follows the climate.</p>
-<div class="dev" id="dev">
-<div class="dv">
-<nav class="chips" id="chips" aria-label="Jump to"></nav>
+<div class="kick"><i class="ti ti-route" aria-hidden="true"></i>Guided tour</div>
+<h2 id="h-tour">The story in 10 moments</h2>
+<p class="lede">Tap Next or swipe the card. The line shows global temperature over 485 million years; the white dot is where you are.</p>
+<div class="card tour" id="tcard" tabindex="0" aria-roledescription="carousel" aria-label="Guided tour">
+<div class="tdots" id="tdots" role="group" aria-label="Tour steps"></div>
+<svg class="tsvg" id="tsvg" height="120" aria-hidden="true"></svg>
 <div aria-live="polite" aria-atomic="true">
-<div class="kp"><span id="kp">Today</span><span id="kx" class="tag" hidden><i class="ti ti-skull" aria-hidden="true"></i>Mass extinction</span></div>
-<h3 class="big num" id="dBig">2025<span class="unit" id="dUnit">measured by thermometers</span></h3>
-<p class="dsub num" id="dSub">Global average from 8 datasets</p>
+<div class="tdate num" id="tdate"></div>
+<h3 class="ttitle" id="ttitle"></h3>
+<div class="trow num"><span class="ttemp" id="ttemp"></span><span class="tchg" id="tchg"></span></div>
+<p class="ttext" id="ttext"></p>
+</div>
+<div class="tnav"><button class="btn" id="tprev"><i class="ti ti-arrow-left" aria-hidden="true"></i>Back</button><button class="btn p" id="tnext">Next<i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+<button class="tlink" id="tgo"><i class="ti ti-hand-move" aria-hidden="true"></i>Open this moment in the explorer</button>
 </div>
 </div>
+</section>
 
 <style>
-.rail{position:relative;margin-top:8px}
+.dev{background-color:var(--sky);background-image:linear-gradient(180deg,rgba(10,14,19,.05),rgba(10,14,19,.7));transition:background-color .7s ease;padding:0;overflow:hidden}
+.dtop{padding:18px 18px 0}
+.kp{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;color:var(--ink2);height:28px;white-space:nowrap;overflow:hidden}
+.kp span:first-child{overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 9px;background:rgba(255,90,74,.22);color:#ffd2cc;border:1px solid rgba(255,120,100,.45);flex:none}
+.tag[hidden]{display:none}
+.big{font-size:clamp(50px,14vw,84px);line-height:1;letter-spacing:-.04em;margin-top:4px;white-space:nowrap}
+.unit{font-size:clamp(18px,5vw,24px);font-weight:800;margin-top:2px;white-space:nowrap}
+.dsub{font-size:14px;color:var(--ink2);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail{position:relative;margin-top:6px}
 .track{display:flex;align-items:stretch;gap:4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;height:150px;padding:36px calc(50% - 11px) 28px;scroll-behavior:smooth;outline:none}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{box-shadow:inset 0 0 0 2px #fff}
@@ -130,89 +146,96 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .b em{position:absolute;top:100%;margin-top:6px;left:0;font-style:normal;font-size:13px;font-weight:700;color:var(--ink3);white-space:nowrap}
 .lens{position:absolute;left:50%;top:30px;bottom:24px;width:32px;margin-left:-16px;border:2px solid #fff;border-radius:10px;pointer-events:none}
 .pill{position:absolute;left:50%;top:3px;transform:translateX(-50%);background:#fff;color:#0b0f14;font-weight:800;font-size:14px;border-radius:999px;padding:2px 11px;white-space:nowrap;pointer-events:none}
-.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 18px 14px}
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 18px 4px}
 .nb{width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);display:grid;place-items:center;font-size:22px;flex:none}
-.nb:active{background:rgba(255,255,255,.2)}
-.hint{font-size:13px;color:var(--ink3);text-align:center;display:flex;align-items:center;gap:6px}
+.hint{font-size:13px;color:var(--ink3);display:flex;align-items:center;gap:6px}
+.dbot{padding:14px 18px 18px;display:grid;gap:12px}
+.trow2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:56px}
+.temp{font-weight:800;font-size:clamp(40px,11vw,56px);line-height:1;letter-spacing:-.035em}
+.chip2{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.chip2 b{width:10px;height:10px;border-radius:50%;display:inline-block}
+.etext{font-size:16px;line-height:1.55;min-height:7.8em}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini div{background:rgba(0,0,0,.25);border-radius:14px;padding:9px 11px}
+.mini span{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+.mini b{display:block;font-size:18px;font-weight:800;line-height:1.3;white-space:nowrap}
 </style>
+<section id="explore" class="band" aria-labelledby="h-ex">
+<div class="wrap">
+<div class="kick"><i class="ti ti-hand-move" aria-hidden="true"></i>Explorer</div>
+<h2 id="h-ex">Pick any moment in 485 million years</h2>
+<p class="lede">Swipe the bars. Each bar is one geologic stage; its height is the global average temperature. The date and details above update as you go.</p>
+<div class="card dev" id="dev">
+<div class="dtop" aria-live="polite" aria-atomic="true">
+<div class="kp"><span id="kp">Today</span><span id="kx" class="tag" hidden><i class="ti ti-skull" aria-hidden="true"></i>Mass extinction</span></div>
+<div class="big num" id="dBig">2025</div>
+<div class="unit" id="dUnit">measured by thermometers</div>
+<div class="dsub num" id="dSub">Global average from 8 datasets</div>
+</div>
 <div class="rail">
-<div class="track" id="track" tabindex="0" role="group" aria-label="Timeline of geologic stages, oldest on the left. Use left and right arrow keys to move."></div>
+<div class="track" id="track" tabindex="0" role="group" aria-label="Timeline of geologic stages, oldest on the left. Use the arrow keys to move."></div>
 <div class="lens" aria-hidden="true"></div>
 <div class="pill num" id="pill" aria-hidden="true">2025</div>
 </div>
 <div class="ctl"><button class="nb" id="prev" aria-label="Earlier stage"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><span class="hint"><i class="ti ti-arrows-horizontal" aria-hidden="true"></i>Swipe the bars</span><button class="nb" id="next" aria-label="Later stage"><i class="ti ti-chevron-right" aria-hidden="true"></i></button></div>
-
-<style>
-.dl{display:grid;gap:12px;padding:0 18px 18px}
-@media(min-width:860px){.dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.ib{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px}
-.lab{font-size:14px;font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px}
-.temp{font-weight:800;font-size:clamp(46px,12.5vw,64px);line-height:1;letter-spacing:-.035em;margin:6px 0 4px}
-.st{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
-.st b{width:10px;height:10px;border-radius:50%;display:inline-block}
-.gauge{position:relative;margin:18px 0 6px;height:12px;display:flex;gap:2px}
-.gauge>span{height:100%;border-radius:3px;opacity:.9}
-.mk{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.35);transition:left .35s ease}
-.tick{position:absolute;top:-6px;height:24px;width:2px;margin-left:-1px;background:rgba(255,255,255,.75)}
-.gl{position:relative;height:22px;font-size:13px;color:var(--ink2);font-weight:600}
-.gl span{position:absolute;top:2px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.sv{background:rgba(0,0,0,.25);border-radius:14px;padding:10px 11px}
-.sv .l{font-size:13px;color:var(--ink2);font-weight:600}
-.sv .v{font-size:clamp(17px,5vw,22px);font-weight:800;letter-spacing:-.01em;line-height:1.25}
-.sv .s{font-size:13px;color:var(--ink3);line-height:1.3}
-.info{display:flex;gap:14px;align-items:flex-start}
-.ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:24px;flex:none}
-.info h4{font-size:17px;margin:0 0 4px;font-weight:800}
-.info p{font-size:16px;line-height:1.55}
-</style>
-<div class="dl">
-<div class="ib">
-<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
-<div><div class="lab"><i class="ti ti-temperature" aria-hidden="true"></i>Global average</div>
-<div class="temp num" id="tp">15.1°C</div>
-<div class="dsub num" id="tr" style="margin:0">Uncertain by about ±0.5°C</div></div>
-<span class="st"><b id="std"></b><span id="stn">Coldhouse</span></span>
-</div>
-<div class="gauge" id="gauge" aria-hidden="true"></div>
-<div class="gl num" id="gl" aria-hidden="true"></div>
-<div class="stats">
-<div class="sv"><div class="l">vs 2025</div><div class="v num" id="sD">0.0°C</div><div class="s" id="sDs">reference</div></div>
-<div class="sv"><div class="l">CO₂</div><div class="v num" id="sC">426</div><div class="s" id="sCs">ppm, measured</div></div>
-<div class="sv"><div class="l">Lasted</div><div class="v num" id="sL">1 yr</div><div class="s" id="sLs">this reading</div></div>
-</div>
-</div>
-<div style="display:grid;gap:12px;align-content:start">
-<div class="ib info"><span class="ic" aria-hidden="true"><i class="ti ti-temperature" id="ico"></i></span><div><h4 id="iT">Where we are now</h4><p id="iP">Measured by thermometers.</p></div></div>
-
-<style>
-.ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ch h4{font-size:17px;margin:0;font-weight:800}
-.pl{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0b0f14;display:grid;place-items:center;font-size:20px;flex:none}
-.rd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:10px 0 2px}
-.rd .y{font-size:15px;font-weight:700;color:var(--ink2)}
-.rd .v{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.gsv{width:100%;display:block;touch-action:pan-y;cursor:crosshair;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
-.gt{fill:rgba(243,245,247,.6);font-size:13px}
-.ga{fill:#fff;font-size:13px;font-weight:700}
-.gn{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.5}
-</style>
-<div class="ib">
-<div class="ch"><h4>The whole curve</h4><button class="pl" id="dPlay" aria-label="Play through 485 million years"><i class="ti ti-player-play" aria-hidden="true"></i></button></div>
-<div class="rd num" aria-live="polite"><span class="y" id="dY">2025</span><span class="v" id="dV">15.1°C</span></div>
-<svg class="gsv" id="dSvg" height="210" role="img" aria-label="Line graph of global average temperature over 485 million years, from about 11 to 36 degrees Celsius. Drag across it to move the timeline."></svg>
-<p class="gn">Drag across the curve to move the timeline. Shading shows the likely range; the dashed line is 2025.</p>
-</div>
-</div>
+<div class="dbot">
+<div class="trow2 num"><span class="temp" id="tp">15.1°C</span><span class="chip2"><b id="std"></b><span id="stn">Coldhouse</span></span><span class="chip2" id="dlt">Today</span></div>
+<p class="etext" id="iP"></p>
+<div class="mini num"><div><span>Likely range</span><b id="sR">±0.5°C</b></div><div><span>CO₂</span><b id="sC">426 ppm</b></div><div><span>Lasted</span><b id="sL">1 yr</b></div></div>
 </div>
 </div>
 </div>
 </section>
 
 <style>
-.gc{margin-top:26px}
-.facts{display:grid;gap:12px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:700px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dbar{position:relative;height:46px;margin-top:18px}
+.dbar .ln{position:absolute;left:0;right:0;top:20px;height:6px;border-radius:99px;background:linear-gradient(90deg,#1b2a3a,#2a3d52)}
+.dbar .ev{position:absolute;top:16px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:2px solid #fff;padding:0}
+.dbar .nd{position:absolute;top:6px;height:34px;width:3px;margin-left:-1.5px;background:var(--hot);border-radius:3px;pointer-events:none}
+.dh{display:flex;justify-content:space-between;font-size:13px;color:var(--ink3);font-weight:700}
+.clock{font-size:clamp(44px,13vw,68px);font-weight:800;letter-spacing:-.03em;line-height:1;margin-top:16px}
+.cl2{font-size:15px;color:var(--ink2);font-weight:700;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl3{font-size:16px;margin-top:6px;min-height:3.2em}
+input[type=range]{width:100%;margin:16px 0 0;accent-color:var(--hot);height:28px}
+.evl{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:2px}
+.evl button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 4px;border-radius:10px;font-size:15px;min-height:44px;align-items:center}
+.evl button:hover,.evl button[aria-current=true]{background:var(--card2)}
+.evl b{font-variant-numeric:tabular-nums;font-weight:800}
+.evl span{color:var(--ink2)}
+</style>
+<section id="day" class="band" aria-labelledby="h-day">
+<div class="wrap">
+<div class="kick"><i class="ti ti-clock" aria-hidden="true"></i>A sense of scale</div>
+<h2 id="h-day">If 485 million years were one day, humans arrive 53 seconds before midnight</h2>
+<p class="lede">Squeeze the whole record into 24 hours and one second equals about 5,600 years. Drag the slider or tap an event.</p>
+<div class="card">
+<div class="dbar" id="dbar"></div>
+<div class="dh num"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<input type="range" id="dsl" min="0" max="1440" step="1" value="1244" aria-label="Time of day on the 24-hour clock">
+<div aria-live="polite"><div class="clock num" id="clk">20:44</div><div class="cl2 num" id="cl2"></div><p class="cl3" id="cl3"></p></div>
+<ul class="evl" id="evl"></ul>
+</div>
+</div>
+</section>
+
+<style>
+.why{display:grid;gap:10px;margin-top:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.why{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.why div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.why i{font-size:24px;color:var(--cold);flex:none}
+.why b{display:block;font-size:16px}
+.why p{font-size:15px;color:var(--ink2);line-height:1.5}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch h3{font-size:17px}
+.pl{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0b0f14;display:grid;place-items:center;font-size:20px;flex:none}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px;height:40px;margin-top:8px}
+.rd .y{font-size:15px;font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd .v{font-size:26px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.gsv{width:100%;display:block;touch-action:pan-y;cursor:crosshair;font-family:Manrope,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+.gt{fill:rgba(243,245,247,.6);font-size:13px}
+.ga{fill:#fff;font-size:13px;font-weight:700}
+.facts{display:grid;gap:14px;margin-top:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .fact{border-top:2px solid var(--line);padding-top:12px}
 .fact b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em}
 .fact span{font-size:15px;color:var(--ink2)}
@@ -221,78 +244,94 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <div class="wrap">
 <div class="kick"><i class="ti ti-snowflake" aria-hidden="true"></i>The last 800,000 years</div>
 <h2 id="h-ice">Ice ages come and go about every 100,000 years</h2>
-<p class="lede">Slow changes in Earth's orbit set the rhythm, and ice sheets and CO₂ amplify it. An ice core from Antarctica records eight full cycles.</p>
-<div class="card gc">
-<div class="ch"><h4>Antarctic temperature</h4><button class="pl" id="iPlay" aria-label="Play through 800,000 years"><i class="ti ti-player-play" aria-hidden="true"></i></button></div>
+<p class="lede">An ice core drilled in Antarctica holds eight full cycles of freezing and thawing. Press play to watch them unfold.</p>
+<div class="why">
+<div><i class="ti ti-orbit" aria-hidden="true"></i><div><b>Earth's orbit shifts</b><p>Slow wobbles change how much summer sun reaches the north.</p></div></div>
+<div><i class="ti ti-snowflake" aria-hidden="true"></i><div><b>Ice sheets grow or melt</b><p>White ice reflects sunlight, which deepens the cold or the warmth.</p></div></div>
+<div><i class="ti ti-cloud" aria-hidden="true"></i><div><b>CO₂ amplifies it</b><p>Oceans take up or release CO₂, pushing the swing further.</p></div></div>
+</div>
+<div class="card">
+<div class="ch"><h3>Antarctic temperature</h3><button class="pl" id="iPlay" aria-label="Play through 800,000 years"><i class="ti ti-player-play" aria-hidden="true"></i></button></div>
 <div class="rd num" aria-live="polite"><span class="y" id="iY">Last 1,000 years</span><span class="v" id="iV">0.0°C</span></div>
-<svg class="gsv" id="iSvg" height="240" role="img" aria-label="Line graph of Antarctic temperature over 800,000 years showing repeated ice-age cycles. Drag across it to read values."></svg>
-<p class="gn" id="iN"></p>
+<svg class="gsv" id="iSvg" height="230" role="img" aria-label="Line graph of Antarctic temperature over 800,000 years showing repeated ice-age cycles. Drag across it to read values."></svg>
+<div class="how"><i class="ti ti-info-circle" aria-hidden="true"></i><span id="iN"></span></div>
 </div>
 <div class="facts num">
-<div class="fact"><b id="if1">−6.1°C</b><span>global average at the last ice-age peak, 20,000 years ago, compared with before industry</span></div>
+<div class="fact"><b id="if1">−6.1°C</b><span>the global average at the last ice-age peak, 20,000 years ago, compared with before industry</span></div>
 <div class="fact"><b>~100,000</b><span>years per cycle since about a million years ago</span></div>
-<div class="fact"><b id="if3">0.5–1.5°C</b><span>how much warmer the last warm peak, 125,000 years ago, was than 1850–1900 (IPCC)</span></div>
+<div class="fact"><b id="if3">0.5–1.5°C</b><span>how much warmer than 1850–1900 the last warm peak was, 125,000 years ago (IPCC)</span></div>
 </div>
 </div>
 </section>
 
 <style>
-.istr{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:26px}
+.istr{display:flex;height:60px;border-radius:14px;overflow:hidden;margin-top:24px}
 .istr span{flex:1}
-.ilab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink2);margin-top:6px}
-.rates{display:grid;gap:14px;margin-top:18px}
+.ilab{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink3);margin-top:6px}
+.life{display:grid;gap:4px}
+.life .big2{font-size:clamp(40px,11vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
+.life .l2{font-size:16px;color:var(--ink2);min-height:3.2em}
+.yr{display:flex;align-items:center;gap:12px;margin-top:8px}
+.yr output{font-size:20px;font-weight:800;min-width:3.2em}
+.rates{display:grid;gap:14px;margin-top:16px}
 .rr .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700}
-.rr .t span:last-child{color:var(--ink2)}
+.rr .t span:last-child{color:var(--ink2);white-space:nowrap}
 .bar{height:16px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:999px}
-.rn{font-size:14px;color:var(--ink3);margin-top:10px}
 </style>
 <section id="now" class="band" aria-labelledby="h-now">
 <div class="wrap">
 <div class="kick"><i class="ti ti-flame" aria-hidden="true"></i>Since 1850</div>
 <h2 id="h-now">Today's warming is about 35 times faster than the end of the last ice age</h2>
-<p class="lede">Thermometers show the planet heating since the industrial era began. Each stripe below is one year, from 1850 to 2025.</p>
+<p class="lede">Thermometers have tracked the whole planet since 1850. Each stripe below is one year.</p>
 <div class="istr" id="istr" role="img" aria-label="Warming stripes from 1850 to 2025, turning from blue to deep red"></div>
-<div class="ilab"><span>1850</span><span>1950</span><span>2025</span></div>
-<div class="card gc">
-<div class="ch"><h4>Global temperature vs 1850–1900</h4><button class="pl" id="tPlay" aria-label="Play from 1850 to 2025"><i class="ti ti-player-play" aria-hidden="true"></i></button></div>
+<div class="ilab"><span>1850</span><span>1900</span><span>1950</span><span>2000</span><span>2025</span></div>
+<div class="card">
+<div class="ch"><h3>Global temperature vs 1850–1900</h3><button class="pl" id="tPlay" aria-label="Play from 1850 to 2025"><i class="ti ti-player-play" aria-hidden="true"></i></button></div>
 <div class="rd num" aria-live="polite"><span class="y" id="tY">2025</span><span class="v" id="tV">+1.4°C</span></div>
-<svg class="gsv" id="tSvg" height="220" role="img" aria-label="Line graph of global temperature since 1850 rising to about 1.4 degrees Celsius above the 1850 to 1900 average. Drag across it to read values."></svg>
-<p class="gn">HadCRUT5 from the Met Office through 2022, WMO consolidated values for 2023 to 2025.</p>
+<svg class="gsv" id="tSvg" height="210" role="img" aria-label="Line graph of global temperature since 1850 rising to about 1.4 degrees Celsius above the 1850 to 1900 average. Drag across it to read values."></svg>
+<div class="how"><i class="ti ti-info-circle" aria-hidden="true"></i><span>The dashed line is the 1850–1900 average, the usual starting point for measuring warming. Drag across the graph to read any year.</span></div>
 </div>
-<div class="card gc">
-<h4 style="font-size:17px;margin:0;font-weight:800">Pace of warming, per century</h4>
+<div class="card life">
+<h3 style="font-size:17px">Warming since the year you were born</h3>
+<div class="yr"><input type="range" id="by" min="1940" max="2015" step="1" value="1990" aria-label="Birth year" style="margin:0"><output id="byo" class="num">1990</output></div>
+<div class="big2 num" id="lv">+0.7°C</div>
+<p class="l2" id="lt"></p>
+</div>
+<div class="card">
+<h3 style="font-size:17px">How fast? Warming per century</h3>
 <div class="rates num">
-<div class="rr"><div class="t"><span>End of the last ice age</span><span id="r1">0.06°C</span></div><div class="bar"><i id="b1" style="width:3%;background:var(--cold)"></i></div></div>
+<div class="rr"><div class="t"><span>End of the last ice age</span><span id="r1">0.06°C</span></div><div class="bar"><i style="width:3%;background:var(--cold)"></i></div></div>
 <div class="rr"><div class="t"><span>Since 1975</span><span id="r2">2.1°C</span></div><div class="bar"><i style="width:100%;background:var(--hot)"></i></div></div>
 </div>
-<p class="rn">Ice-age exit: about 6°C over roughly 10,000 years, averaged. Its fastest stretches were quicker. Since 1975: the trend in the global record, our calculation.</p>
+<div class="how"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Ice-age exit: about 6°C over roughly 10,000 years, averaged; its fastest stretches were quicker. Since 1975: the straight-line trend through the global record (our calculation).</span></div>
 </div>
 <div class="facts num">
 <div class="fact"><b id="nf1">+1.44°C</b><span>2025 compared with 1850–1900 (WMO)</span></div>
-<div class="fact"><b>11 of 11</b><span>the years 2015–2025 are the 11 warmest on record (WMO)</span></div>
+<div class="fact"><b>11 of 11</b><span>2015 to 2025 are the 11 warmest years on record (WMO)</span></div>
 <div class="fact"><b>426 ppm</b><span>CO₂ in the air in 2025, up from about 280 before industry (NOAA)</span></div>
 </div>
 </div>
 </section>
 
 <style>
-.sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700;font-size:14px}
+.sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card2);border-radius:999px;min-height:44px;padding:0 16px;font-weight:700;font-size:14px;margin-top:12px}
 </style>
 <section id="co2" class="band" aria-labelledby="h-co2">
 <div class="wrap">
 <div class="kick"><i class="ti ti-cloud" aria-hidden="true"></i>Carbon dioxide</div>
 <h2 id="h-co2">Over deep time, more CO₂ meant a hotter planet</h2>
-<p class="lede">Each dot is one geologic stage. The PhanDA team found CO₂ was the main control on Earth's temperature over the last 485 million years. Tap a dot to see when it was.</p>
-<div class="card gc">
-<div class="rd num" aria-live="polite"><span class="y" id="cY">2025</span><span class="v" id="cV">15.1°C · 426 ppm</span></div>
-<svg class="gsv" id="cSvg" height="300" role="img" aria-label="Scatter plot of CO2 against global temperature for 85 geologic stages and 2025. Higher CO2 stages are hotter."></svg>
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px"><p class="gn" style="margin:0">CO₂ on a log scale. Correlation across the 85 stages: 0.73 (our calculation).</p><button class="sbtn" id="cGo"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Open in timeline</button></div>
+<p class="lede">The researchers behind the 485-million-year record found CO₂ was the main control on Earth's temperature. Tap any dot.</p>
+<div class="card">
+<div class="rd num" aria-live="polite"><span class="y" id="cY">2025</span><span class="v" id="cV">15.1°C</span></div>
+<svg class="gsv" id="cSvg" height="290" role="img" aria-label="Scatter plot of CO2 against global temperature for 85 geologic stages and 2025. Stages with more CO2 are hotter."></svg>
+<div class="how"><i class="ti ti-info-circle" aria-hidden="true"></i><span>Each dot is one geologic stage. Further right means more CO₂ (log scale), higher means hotter. The white dot is 2025. Correlation across the 85 stages: 0.73 (our calculation).</span></div>
+<button class="sbtn" id="cGo"><i class="ti ti-arrow-up-right" aria-hidden="true"></i>Open this dot in the explorer</button>
 </div>
 <div class="facts num">
-<div class="fact"><b id="cf1">~8°C</b><span>long-term warming per doubling of CO₂ found by PhanDA, once slow feedbacks like ice sheets play out</span></div>
+<div class="fact"><b id="cf1">~8°C</b><span>long-term warming per doubling of CO₂ in the 485-million-year record, once slow changes like ice-sheet melt play out</span></div>
 <div class="fact"><b>2 million</b><span>years since CO₂ was last as high as in 2025 (Copernicus)</span></div>
-<div class="fact"><b>Lagging</b><span>today's dot sits below the deep-time pattern: the slow parts of the climate take centuries or more to respond</span></div>
+<div class="fact"><b>Catching up</b><span>today's dot sits below the deep-time pattern: ice sheets and oceans take centuries or more to respond</span></div>
 </div>
 </div>
 </section>
@@ -302,7 +341,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .verdict i{font-size:34px;color:#3ddc97}
 .verdict b{display:block;font-size:22px;font-weight:800}
 .verdict span{font-size:15px;color:var(--ink2)}
-.checks{display:grid;gap:10px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+.checks{display:grid;gap:10px;margin-top:12px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .chk i{font-size:22px;flex:none;margin-top:1px}
@@ -314,46 +353,58 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 <div class="wrap">
 <div class="kick"><i class="ti ti-zoom-check" aria-hidden="true"></i>Fact check</div>
 <h2 id="h-chk">The viral reel is real, with two caveats</h2>
-<p class="lede">The reel "Earth's Temperature Over 1 Million Years" by Dear Data shows warming compared with 1850–1900. Here is how it holds up.</p>
-<div class="verdict"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i><div><b>Mostly accurate</b><span>Built from published science, and honest about its limits</span></div></div>
+<p class="lede">"Earth's Temperature Over 1 Million Years" by Dear Data shows warming compared with 1850–1900. Here is how it holds up.</p>
+<div class="verdict"><i class="ti ti-rosette-discount-check" aria-hidden="true"></i><div><b>Mostly accurate</b><span>Built from published science, and open about its limits</span></div></div>
 <div class="checks">
 <div class="chk ok"><i class="ti ti-circle-check" aria-hidden="true"></i><div><b>Real data</b><p>It joins published reconstructions (Snyder 2016, Osman et al., PAGES 2k) to the Met Office thermometer record.</p></div></div>
-<div class="chk ok"><i class="ti ti-circle-check" aria-hidden="true"></i><div><b>Ice-age swings are right</b><p>The cold peaks match evidence that the last ice age was about 6°C colder than before industry.</p></div></div>
-<div class="chk ok"><i class="ti ti-circle-check" aria-hidden="true"></i><div><b>Today is at the last warm peak</b><p>2025 at +1.44°C is at the top of the IPCC range for the warm period 125,000 years ago.</p></div></div>
-<div class="chk warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>A homemade splice</b><p>The old record has one point per 1,000 years, so it smooths out any fast spikes that thermometers would catch.</p></div></div>
-<div class="chk warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>Old peak drawn high</b><p>Its warm peak 125,000 years ago sits above the IPCC range, which the creator notes. Snyder's record has also been debated.</p></div></div>
+<div class="chk ok"><i class="ti ti-circle-check" aria-hidden="true"></i><div><b>Ice-age swings are right</b><p>Its cold peaks match evidence that the last ice age was about 6°C colder than before industry.</p></div></div>
+<div class="chk ok"><i class="ti ti-circle-check" aria-hidden="true"></i><div><b>Today is at the last warm peak</b><p>2025, at +1.44°C, sits at the top of the IPCC range for the warm period 125,000 years ago.</p></div></div>
+<div class="chk warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>A homemade splice</b><p>The old record has one point per 1,000 years, so it smooths out fast spikes that thermometers would catch.</p></div></div>
+<div class="chk warn"><i class="ti ti-alert-triangle" aria-hidden="true"></i><div><b>Old peak drawn high</b><p>Its warm peak 125,000 years ago sits above the IPCC range, as the creator notes. Snyder's record has also been debated.</p></div></div>
 </div>
 </div>
 </section>
 
 <style>
-.src{display:grid;gap:10px;margin-top:22px;padding:0;list-style:none}
+.gl2{display:grid;gap:8px;margin-top:22px}
+.gl2 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+.gl2 summary{cursor:pointer;font-weight:800;font-size:16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+.gl2 summary::-webkit-details-marker{display:none}
+.gl2 summary::after{content:"+";font-size:22px;color:var(--ink3)}
+.gl2 details[open] summary::after{content:"−"}
+.gl2 p{font-size:15px;color:var(--ink2);padding-bottom:14px;line-height:1.55}
+.src{display:grid;gap:8px;margin-top:22px;padding:0;list-style:none}
 .src li{padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--ink2);line-height:1.5}
 .src li b{color:var(--ink);display:block;font-size:16px}
 .src a{color:#9fd0ff;text-underline-offset:3px}
-.meth{font-size:15px;color:var(--ink2);max-width:70ch;margin-top:18px;display:grid;gap:10px}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--ink3)}
 </style>
-<section id="sources" class="band" aria-labelledby="h-src">
+<section id="terms" class="band" aria-labelledby="h-terms">
 <div class="wrap">
-<div class="kick"><i class="ti ti-books" aria-hidden="true"></i>Sources and methods</div>
-<h2 id="h-src">Where the numbers come from</h2>
-<ul class="src">
-<li><b>485 million years: PhanDA</b>Judd et al. 2024, Science. Stage averages of global temperature and CO₂, with the middle 68% as the likely range. <a href="https://doi.org/10.1126/science.adk3705">Paper</a> · <a href="https://github.com/EJJudd/PhanDA">Data</a></li>
-<li><b>Ice-age cycles: EPICA Dome C ice core</b>Jouzel et al. 2007, Science. Antarctic temperature, averaged into 500-year steps. <a href="https://doi.org/10.1126/science.1141038">Paper</a></li>
-<li><b>Last ice-age peak</b>Tierney et al. 2020, Nature: about 6°C colder globally, near 7.8°C. <a href="https://doi.org/10.1038/s41586-020-2617-x">Paper</a></li>
-<li><b>Thermometer record</b>HadCRUT5, Met Office (to 2022, moved to the 1850–1900 average), and WMO for 2023–2025. <a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/">HadCRUT5</a> · <a href="https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record">WMO 2025</a></li>
-<li><b>CO₂ today</b>NOAA Global Monitoring Laboratory: 425.6 ppm in 2025. Copernicus: highest in at least two million years. <a href="https://gml.noaa.gov/aggi/aggi.html">NOAA</a> · <a href="https://climate.copernicus.eu/climate-indicators/greenhouse-gas-concentrations">Copernicus</a></li>
-<li><b>Last warm peak</b>IPCC AR6 Working Group I: 0.5–1.5°C above 1850–1900 about 125,000 years ago. <a href="https://www.ipcc.ch/report/ar6/wg1/">IPCC AR6</a></li>
-</ul>
-<div class="meth">
-<p>Timeline bars are geologic stages, which last from 300,000 years to 22 million years, so the timeline is not evenly spaced in time, and short events inside a stage are averaged out.</p>
-<p>The ice-core graph shows Antarctica, which swings more than the whole planet: about 9.4°C colder at the last ice-age peak, against about 6°C for the global average.</p>
-<p>Pace comparison: the end of the last ice age is taken as about 6°C of warming over roughly 10,000 years. The modern pace is a straight-line trend through the global record from 1975 to 2025.</p>
+<div class="kick"><i class="ti ti-book-2" aria-hidden="true"></i>Plain-language terms</div>
+<h2 id="h-terms">Words used on this page</h2>
+<div class="gl2">
+<details><summary>Geologic stage</summary><p>A slice of Earth's history defined by rock layers. Stages last from a few hundred thousand to about 20 million years. The temperatures here are averages for each stage, so short spikes are smoothed out.</p></details>
+<details><summary>Hothouse and coldhouse</summary><p>Climate states used by the PhanDA researchers, by global average: coldhouse below 18°C (64°F), then coolhouse, transitional and warmhouse, up to hothouse above 28°C (82°F). Today counts as a coldhouse.</p></details>
+<details><summary>Likely range</summary><p>The middle 68% of the researchers' estimates for a stage. The true value probably falls inside it.</p></details>
+<details><summary>ppm</summary><p>Parts per million: how many CO₂ molecules there are in every million molecules of air.</p></details>
+<details><summary>The 1850–1900 average</summary><p>The usual starting point for measuring global warming, because it comes before most fossil-fuel burning and has enough thermometer readings.</p></details>
+<details><summary>Ice core</summary><p>A long cylinder of ice drilled from an ice sheet. Its layers trap old air and water whose chemistry records past temperature.</p></details>
+<details><summary>PETM</summary><p>The Paleocene–Eocene Thermal Maximum, 56 million years ago: a burst of carbon that warmed Earth by several degrees within thousands of years.</p></details>
 </div>
+<h2 id="sources" style="margin-top:64px">Sources</h2>
+<ul class="src">
+<li><b>485 million years: PhanDA</b>Judd et al. 2024, Science. Stage averages of global temperature and CO₂. <a href="https://doi.org/10.1126/science.adk3705">Paper</a> · <a href="https://github.com/EJJudd/PhanDA">Data</a></li>
+<li><b>Ice-age cycles: EPICA Dome C ice core</b>Jouzel et al. 2007, Science. Antarctic temperature in 500-year steps. Antarctica swings more than the globe: about 9.4°C colder at the last ice-age peak, against about 6°C globally. <a href="https://doi.org/10.1126/science.1141038">Paper</a></li>
+<li><b>Last ice-age peak</b>Tierney et al. 2020, Nature: about 6°C colder globally. <a href="https://doi.org/10.1038/s41586-020-2617-x">Paper</a></li>
+<li><b>Thermometer record</b>HadCRUT5, Met Office, to 2022, moved to the 1850–1900 average; WMO for 2023–2025. <a href="https://www.metoffice.gov.uk/hadobs/hadcrut5/">HadCRUT5</a> · <a href="https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record">WMO 2025</a></li>
+<li><b>CO₂ today</b>NOAA: 425.6 ppm in 2025. Copernicus: highest in at least two million years. <a href="https://gml.noaa.gov/aggi/aggi.html">NOAA</a> · <a href="https://climate.copernicus.eu/climate-indicators/greenhouse-gas-concentrations">Copernicus</a></li>
+<li><b>Last warm peak</b>IPCC AR6 Working Group I: 0.5–1.5°C above 1850–1900 about 125,000 years ago. <a href="https://www.ipcc.ch/report/ar6/wg1/">IPCC AR6</a></li>
+<li><b>Our calculations</b>The pace comparison, the birth-year calculator (5-year averages), the correlation and the one-day clock are worked out from the data above.</li>
+</ul>
 </div>
 </section>
-<footer><div class="wrap">Deep time · Earth's temperature over 485 million years. Data from the sources above.</div></footer>
+<footer><div class="wrap">Deep time · Earth's temperature over 485 million years.</div></footer>
 
 <script>
 {
@@ -361,9 +412,8 @@ const D=[[477.08,486.85,"Ordovician","Tremadocian",24.0,32.1,35.7,3261],[471.26,
 const EDC=[[250,-0.14],[750,-0.15],[1250,0.13],[1750,-0.21],[2250,-0.46],[2750,0.18],[3250,-0.25],[3750,0.09],[4250,0.06],[4750,-0.15],[5250,-0.26],[5750,-0.22],[6250,-0.47],[6750,-0.64],[7250,-1.21],[7750,-0.69],[8250,-1.52],[8750,-0.97],[9250,-0.61],[9750,-0.22],[10250,-0.14],[10750,-0.46],[11250,-0.41],[11750,-1.31],[12250,-3.33],[12750,-4.65],[13250,-4.25],[13750,-4.19],[14250,-3.25],[14750,-4.32],[15250,-5.12],[15750,-5.8],[16250,-6.67],[16750,-7.88],[17250,-8.92],[17750,-9.18],[18250,-9.37],[18750,-9.41],[19250,-9.28],[19750,-9.56],[20250,-9.37],[20750,-9.49],[21250,-9.29],[21750,-9.25],[22250,-9.39],[22750,-9.49],[23250,-9.0],[23750,-9.37],[24250,-9.5],[24750,-9.76],[25250,-9.87],[25750,-9.7],[26250,-9.68],[26750,-9.76],[27250,-8.86],[27750,-8.92],[28250,-9.05],[28750,-8.84],[29250,-8.32],[29750,-8.87],[30250,-9.12],[30750,-8.72],[31250,-9.39],[31750,-8.67],[32250,-8.23],[32750,-9.27],[33250,-7.98],[33750,-8.83],[34250,-8.87],[34750,-7.85],[35250,-7.67],[35750,-8.26],[36250,-8.27],[36750,-8.15],[37250,-7.39],[37750,-6.29],[38250,-6.65],[38750,-6.78],[39250,-7.7],[39750,-8.41],[40250,-7.97],[40750,-8.58],[41250,-7.59],[41750,-8.51],[42250,-8.26],[42750,-7.57],[43250,-7.24],[43750,-7.9],[44250,-8.32],[44750,-7.87],[45250,-6.87],[45750,-5.88],[46250,-5.79],[46750,-5.82],[47250,-6.49],[47750,-7.11],[48250,-7.53],[48750,-7.47],[49250,-7.73],[49750,-7.29],[50250,-6.9],[50750,-7.12],[51250,-7.08],[51750,-6.29],[52250,-6.37],[52750,-6.1],[53250,-5.27],[53750,-6.35],[54250,-6.54],[54750,-6.83],[55250,-6.8],[55750,-7.55],[56250,-7.28],[56750,-6.53],[57250,-5.97],[57750,-6.32],[58250,-5.58],[58750,-5.49],[59250,-5.91],[59750,-6.28],[60250,-6.96],[60750,-6.86],[61250,-7.19],[61750,-7.88],[62250,-8.28],[62750,-8.77],[63250,-9.28],[63750,-7.61],[64250,-8.73],[64750,-8.76],[65250,-8.86],[65750,-9.2],[66250,-9.06],[66750,-9.05],[67250,-9.11],[67750,-8.53],[68250,-8.61],[68750,-8.71],[69250,-8.77],[69750,-7.79],[70250,-6.72],[70750,-5.97],[71250,-6.49],[71750,-6.77],[72250,-7.79],[72750,-7.71],[73250,-6.66],[73750,-5.92],[74250,-5.1],[74750,-5.02],[75250,-6.21],[75750,-7.16],[76250,-6.7],[76750,-6.6],[77250,-6.17],[77750,-6.6],[78250,-6.14],[78750,-5.56],[79250,-5.43],[79750,-5.27],[80250,-4.91],[80750,-4.9],[81250,-4.9],[81750,-4.11],[82250,-3.72],[82750,-3.44],[83250,-3.02],[83750,-3.38],[84250,-3.96],[84750,-4.18],[85250,-4.43],[85750,-5.01],[86250,-5.24],[86750,-5.9],[87250,-6.7],[87750,-6.46],[88250,-6.3],[88750,-5.6],[89250,-5.52],[89750,-5.21],[90250,-5.32],[90750,-5.91],[91250,-5.8],[91750,-5.5],[92250,-5.35],[92750,-5.08],[93250,-4.79],[93750,-4.84],[94250,-4.59],[94750,-4.17],[95250,-4.79],[95750,-4.76],[96250,-4.71],[96750,-4.66],[97250,-4.56],[97750,-4.62],[98250,-4.43],[98750,-4.79],[99250,-5.08],[99750,-4.65],[100250,-4.39],[100750,-4.51],[101250,-4.08],[101750,-4.46],[102250,-4.88],[102750,-5.24],[103250,-6.37],[103750,-6.39],[104250,-5.71],[104750,-5.05],[105250,-4.93],[105750,-4.81],[106250,-4.1],[106750,-4.22],[107250,-5.12],[107750,-5.87],[108250,-6.78],[108750,-6.8],[109250,-6.1],[109750,-5.65],[110250,-5.26],[110750,-5.15],[111250,-5.14],[111750,-5.15],[112250,-4.89],[112750,-4.41],[113250,-4.06],[113750,-3.4],[114250,-2.73],[114750,-2.52],[115250,-2.02],[115750,-1.95],[116250,-1.56],[116750,-1.04],[117250,-0.52],[117750,-0.28],[118250,0.29],[118750,0.17],[119250,0.48],[119750,0.92],[120250,1.22],[120750,1.31],[121250,1.66],[121750,1.69],[122250,1.77],[122750,2.05],[123250,1.82],[123750,2.25],[124250,2.47],[124750,1.63],[125250,1.49],[125750,1.27],[126250,1.21],[126750,2.17],[127250,2.4],[127750,3.33],[128250,3.8],[128750,3.95],[129250,3.61],[129750,3.02],[130250,2.2],[130750,0.92],[131250,0.08],[131750,-1.35],[132250,-2.2],[132750,-3.29],[133250,-3.76],[133750,-4.55],[134250,-5.43],[134750,-6.18],[135250,-7.71],[135750,-7.2],[136250,-8.18],[136750,-8.43],[137250,-7.99],[137750,-8.13],[138250,-8.27],[138750,-9.03],[139250,-8.89],[139750,-8.83],[140250,-8.6],[140750,-8.97],[141250,-8.79],[141750,-8.32],[142250,-8.77],[142750,-8.2],[143250,-8.47],[143750,-8.76],[144250,-8.24],[144750,-8.21],[145250,-8.44],[145750,-8.82],[146250,-8.05],[146750,-7.78],[147250,-8.41],[147750,-8.17],[148250,-7.66],[148750,-8.13],[149250,-8.12],[149750,-7.16],[150250,-7.13],[150750,-7.5],[151250,-7.49],[151750,-7.7],[152250,-7.61],[152750,-7.69],[153250,-8.13],[153750,-8.19],[154250,-8.41],[154750,-8.95],[155250,-8.8],[155750,-8.59],[156250,-9.58],[156750,-9.01],[157250,-9.02],[157750,-8.6],[158250,-8.98],[158750,-7.21],[159250,-6.75],[159750,-7.55],[160250,-7.52],[160750,-8.02],[161250,-8.51],[161750,-7.01],[162250,-6.43],[162750,-7.16],[163250,-7.52],[163750,-8.14],[164250,-8.98],[164750,-8.54],[165250,-8.63],[165750,-8.38],[166250,-8.28],[166750,-8.3],[167250,-7.41],[167750,-7.21],[168250,-6.51],[168750,-7.13],[169250,-7.0],[169750,-7.29],[170250,-8.12],[170750,-8.25],[171250,-8.09],[171750,-6.42],[172250,-6.5],[172750,-7.54],[173250,-7.83],[173750,-8.32],[174250,-8.07],[174750,-7.84],[175250,-7.79],[175750,-8.9],[176250,-8.59],[176750,-7.53],[177250,-6.43],[177750,-6.17],[178250,-6.35],[178750,-6.87],[179250,-8.43],[179750,-8.21],[180250,-8.18],[180750,-8.57],[181250,-8.6],[181750,-8.9],[182250,-8.66],[182750,-8.71],[183250,-8.89],[183750,-8.78],[184250,-8.69],[184750,-8.65],[185250,-8.07],[185750,-8.15],[186250,-7.74],[186750,-6.84],[187250,-5.91],[187750,-4.54],[188250,-5.32],[188750,-6.19],[189250,-6.42],[189750,-6.72],[190250,-7.01],[190750,-7.53],[191250,-7.03],[191750,-6.11],[192250,-5.13],[192750,-6.2],[193250,-6.52],[193750,-6.69],[194250,-6.55],[194750,-5.95],[195250,-5.08],[195750,-4.96],[196250,-4.52],[196750,-4.29],[197250,-3.49],[197750,-2.93],[198250,-2.73],[198750,-2.23],[199250,-2.26],[199750,-2.07],[200250,-2.34],[200750,-2.17],[201250,-2.11],[201750,-2.9],[202250,-3.64],[202750,-4.33],[203250,-4.54],[203750,-4.63],[204250,-4.31],[204750,-3.82],[205250,-3.25],[205750,-3.37],[206250,-2.87],[206750,-3.16],[207250,-2.99],[207750,-2.6],[208250,-2.49],[208750,-1.98],[209250,-1.98],[209750,-1.78],[210250,-1.26],[210750,-1.91],[211250,-1.62],[211750,-2.11],[212250,-2.2],[212750,-2.16],[213250,-2.08],[213750,-2.17],[214250,-2.25],[214750,-1.87],[215250,-1.44],[215750,-2.14],[216250,-2.86],[216750,-3.44],[217250,-4.01],[217750,-4.63],[218250,-5.38],[218750,-5.16],[219250,-5.36],[219750,-5.87],[220250,-6.31],[220750,-6.73],[221250,-7.56],[221750,-7.52],[222250,-7.95],[222750,-8.32],[223250,-8.28],[223750,-8.64],[224250,-8.32],[224750,-8.02],[225250,-7.42],[225750,-6.34],[226250,-5.41],[226750,-6.18],[227250,-6.76],[227750,-7.52],[228250,-8.11],[228750,-8.2],[229250,-6.87],[229750,-6.03],[230250,-6.91],[230750,-7.54],[231250,-7.14],[231750,-6.4],[232250,-5.91],[232750,-5.98],[233250,-5.83],[233750,-4.87],[234250,-4.85],[234750,-4.36],[235250,-3.56],[235750,-3.53],[236250,-2.64],[236750,-2.6],[237250,-2.5],[237750,-2.55],[238250,-2.36],[238750,-1.93],[239250,-2.05],[239750,-1.69],[240250,-1.07],[240750,-0.67],[241250,0.36],[241750,1.8],[242250,2.34],[242750,1.79],[243250,0.92],[243750,0.26],[244250,-1.84],[244750,-2.51],[245250,-3.65],[245750,-4.37],[246250,-5.61],[246750,-6.97],[247250,-6.68],[247750,-5.94],[248250,-5.85],[248750,-6.16],[249250,-6.51],[249750,-7.22],[250250,-7.66],[250750,-7.64],[251250,-7.38],[251750,-8.13],[252250,-8.2],[252750,-8.09],[253250,-8.25],[253750,-7.62],[254250,-7.55],[254750,-7.81],[255250,-7.87],[255750,-8.21],[256250,-7.51],[256750,-7.33],[257250,-7.41],[257750,-7.15],[258250,-6.48],[258750,-7.11],[259250,-7.95],[259750,-7.33],[260250,-8.12],[260750,-7.37],[261250,-7.25],[261750,-8.06],[262250,-7.47],[262750,-7.59],[263250,-6.47],[263750,-6.54],[264250,-7.07],[264750,-7.03],[265250,-7.4],[265750,-7.65],[266250,-8.08],[266750,-7.62],[267250,-8.45],[267750,-8.66],[268250,-8.47],[268750,-8.54],[269250,-8.83],[269750,-8.82],[270250,-8.89],[270750,-8.98],[271250,-9.12],[271750,-9.35],[272250,-9.3],[272750,-9.19],[273250,-9.14],[273750,-9.11],[274250,-9.08],[274750,-8.7],[275250,-8.98],[275750,-8.08],[276250,-8.37],[276750,-8.77],[277250,-8.8],[277750,-7.75],[278250,-8.34],[278750,-8.41],[279250,-8.34],[279750,-7.68],[280250,-6.3],[280750,-6.87],[281250,-7.25],[281750,-7.13],[282250,-6.62],[282750,-6.35],[283250,-5.96],[283750,-5.91],[284250,-5.77],[284750,-5.75],[285250,-5.95],[285750,-5.56],[286250,-5.14],[286750,-5.26],[287250,-5.3],[287750,-4.83],[288250,-4.83],[288750,-4.99],[289250,-5.06],[289750,-4.46],[290250,-4.0],[290750,-4.65],[291250,-5.39],[291750,-5.85],[292250,-6.39],[292750,-6.28],[293250,-7.34],[293750,-7.36],[294250,-6.96],[294750,-7.85],[295250,-7.35],[295750,-6.42],[296250,-5.49],[296750,-6.66],[297250,-7.49],[297750,-7.58],[298250,-7.38],[298750,-6.96],[299250,-6.51],[299750,-6.28],[300250,-5.45],[300750,-6.12],[301250,-7.13],[301750,-7.06],[302250,-6.47],[302750,-6.25],[303250,-5.46],[303750,-5.32],[304250,-5.24],[304750,-5.11],[305250,-4.29],[305750,-5.0],[306250,-5.27],[306750,-6.23],[307250,-7.12],[307750,-6.47],[308250,-5.78],[308750,-5.94],[309250,-5.62],[309750,-5.9],[310250,-5.58],[310750,-5.46],[311250,-5.46],[311750,-5.12],[312250,-4.59],[312750,-4.4],[313250,-3.92],[313750,-3.52],[314250,-3.45],[314750,-2.86],[315250,-3.73],[315750,-2.31],[316250,-2.14],[316750,-3.04],[317250,-3.4],[317750,-3.51],[318250,-4.31],[318750,-4.94],[319250,-4.41],[319750,-4.22],[320250,-3.81],[320750,-3.06],[321250,-2.69],[321750,-2.35],[322250,-1.73],[322750,-1.54],[323250,-0.94],[323750,-0.89],[324250,-0.09],[324750,-0.32],[325250,-0.15],[325750,0.83],[326250,0.5],[326750,0.4],[327250,0.49],[327750,0.9],[328250,0.88],[328750,1.16],[329250,0.38],[329750,0.63],[330250,0.75],[330750,0.46],[331250,-0.13],[331750,0.8],[332250,1.99],[332750,2.86],[333250,3.4],[333750,3.32],[334250,2.89],[334750,2.02],[335250,0.96],[335750,-0.57],[336250,-1.85],[336750,-2.59],[337250,-3.04],[337750,-3.74],[338250,-4.6],[338750,-5.59],[339250,-6.08],[339750,-6.75],[340250,-7.1],[340750,-8.05],[341250,-9.37],[341750,-8.99],[342250,-9.44],[342750,-8.98],[343250,-8.73],[343750,-9.03],[344250,-8.73],[344750,-8.84],[345250,-8.61],[345750,-8.36],[346250,-8.88],[346750,-8.23],[347250,-7.96],[347750,-8.14],[348250,-8.68],[348750,-7.26],[349250,-7.73],[349750,-7.24],[350250,-7.73],[350750,-7.72],[351250,-7.89],[351750,-7.79],[352250,-7.92],[352750,-7.63],[353250,-7.5],[353750,-7.75],[354250,-8.15],[354750,-8.68],[355250,-9.0],[355750,-8.87],[356250,-8.52],[356750,-8.68],[357250,-8.7],[357750,-8.96],[358250,-8.8],[358750,-8.46],[359250,-8.7],[359750,-8.22],[360250,-7.84],[360750,-8.21],[361250,-8.39],[361750,-7.64],[362250,-7.94],[362750,-7.07],[363250,-6.59],[363750,-7.38],[364250,-7.46],[364750,-8.16],[365250,-7.36],[365750,-7.41],[366250,-7.5],[366750,-7.8],[367250,-7.34],[367750,-7.05],[368250,-7.64],[368750,-8.05],[369250,-7.4],[369750,-7.06],[370250,-7.05],[370750,-6.17],[371250,-6.47],[371750,-6.42],[372250,-5.91],[372750,-5.19],[373250,-5.9],[373750,-6.33],[374250,-7.4],[374750,-7.78],[375250,-7.55],[375750,-7.26],[376250,-7.12],[376750,-6.46],[377250,-6.56],[377750,-6.35],[378250,-6.85],[378750,-6.14],[379250,-5.79],[379750,-5.44],[380250,-4.94],[380750,-5.15],[381250,-4.67],[381750,-4.18],[382250,-4.83],[382750,-5.24],[383250,-5.53],[383750,-5.96],[384250,-5.63],[384750,-5.28],[385250,-4.62],[385750,-4.62],[386250,-3.81],[386750,-3.27],[387250,-4.56],[387750,-5.04],[388250,-5.68],[388750,-5.86],[389250,-6.59],[389750,-5.8],[390250,-5.67],[390750,-4.68],[391250,-4.85],[391750,-4.68],[392250,-4.26],[392750,-3.85],[393250,-3.33],[393750,-2.69],[394250,-2.4],[394750,-2.15],[395250,-1.61],[395750,-1.33],[396250,-1.09],[396750,-0.67],[397250,-0.33],[397750,0.04],[398250,-0.58],[398750,0.09],[399250,0.29],[399750,0.4],[400250,0.93],[400750,1.19],[401250,1.46],[401750,1.6],[402250,1.75],[402750,2.04],[403250,2.34],[403750,2.04],[404250,2.02],[404750,1.92],[405250,2.06],[405750,2.62],[406250,2.0],[406750,2.62],[407250,2.66],[407750,2.39],[408250,1.98],[408750,1.96],[409250,2.02],[409750,1.7],[410250,1.65],[410750,1.55],[411250,1.5],[411750,0.83],[412250,0.46],[412750,0.39],[413250,0.35],[413750,0.62],[414250,0.09],[414750,0.3],[415250,0.36],[415750,0.31],[416250,0.36],[416750,0.5],[417250,0.6],[417750,0.46],[418250,0.04],[418750,-0.3],[419250,-0.29],[419750,-0.35],[420250,-0.39],[420750,-0.59],[421250,-1.06],[421750,-1.57],[422250,-1.71],[422750,-1.51],[423250,-2.4],[423750,-2.22],[424250,-1.29],[424750,-0.07],[425250,-0.64],[425750,-1.88],[426250,-2.4],[426750,-2.29],[427250,-3.44],[427750,-4.7],[428250,-5.23],[428750,-6.05],[429250,-6.61],[429750,-6.79],[430250,-7.58],[430750,-8.1],[431250,-8.19],[431750,-8.19],[432250,-8.19],[432750,-8.39],[433250,-8.12],[433750,-8.58],[434250,-8.17],[435250,-8.49],[435750,-8.03],[436250,-8.91],[436750,-9.63],[437250,-9.25],[437750,-9.6],[438250,-8.8],[439250,-9.19],[439750,-9.15],[440250,-9.04],[440750,-9.07],[441250,-8.73],[441750,-8.33],[442750,-8.42],[443250,-7.91],[443750,-7.15],[444250,-7.77],[444750,-7.45],[445250,-7.45],[445750,-7.65],[446250,-7.48],[447250,-6.15],[447750,-6.32],[448250,-6.56],[448750,-7.58],[449250,-7.28],[449750,-7.26],[450250,-7.65],[450750,-7.92],[451250,-6.7],[452250,-7.07],[452750,-7.89],[453250,-7.24],[453750,-6.34],[454250,-6.81],[454750,-7.01],[455750,-7.39],[456250,-8.21],[456750,-8.92],[457750,-8.7],[458250,-8.83],[458750,-8.8],[459750,-8.47],[460250,-8.34],[461250,-8.24],[461750,-7.45],[462250,-7.15],[462750,-7.63],[463750,-7.65],[464250,-8.08],[464750,-8.44],[465750,-8.5],[466250,-8.17],[467250,-8.03],[467750,-8.64],[468250,-7.58],[469250,-6.47],[469750,-7.26],[470250,-6.3],[470750,-5.18],[471250,-4.83],[471750,-4.0],[472250,-4.62],[472750,-5.5],[473250,-6.17],[473750,-7.01],[474750,-6.89],[475250,-5.75],[475750,-5.09],[476250,-4.61],[476750,-4.19],[477250,-3.95],[477750,-4.64],[478250,-5.19],[478750,-5.98],[479250,-5.73],[479750,-5.15],[480250,-4.95],[480750,-4.76],[481250,-4.94],[481750,-4.53],[482250,-4.16],[482750,-4.15],[483250,-3.74],[483750,-3.76],[484250,-3.36],[484750,-3.54],[485250,-3.42],[485750,-3.42],[486250,-3.22],[486750,-2.76],[487250,-2.66],[487750,-2.4],[488250,-2.57],[488750,-1.94],[489250,-2.39],[489750,-2.28],[490250,-2.44],[490750,-2.81],[491250,-3.14],[491750,-3.25],[492250,-3.42],[492750,-3.42],[493250,-3.37],[493750,-3.93],[494250,-3.75],[494750,-3.78],[495250,-3.79],[495750,-3.58],[496250,-3.74],[496750,-3.88],[497250,-3.66],[497750,-3.97],[498250,-3.83],[498750,-3.85],[499250,-3.72],[499750,-4.3],[500250,-4.28],[500750,-4.41],[501250,-4.45],[501750,-4.81],[502250,-4.29],[502750,-4.45],[503250,-4.37],[503750,-4.33],[504250,-4.0],[504750,-4.4],[505250,-5.18],[505750,-5.21],[506250,-4.91],[506750,-4.7],[507250,-4.57],[507750,-4.55],[508250,-5.45],[508750,-5.94],[509250,-5.73],[509750,-5.78],[510250,-5.61],[510750,-5.76],[511250,-5.83],[511750,-5.86],[512250,-5.58],[512750,-5.49],[513250,-5.62],[513750,-5.07],[514250,-4.84],[514750,-4.99],[515250,-4.46],[515750,-4.08],[516250,-4.25],[516750,-4.29],[517250,-3.51],[517750,-3.73],[518250,-3.59],[518750,-3.46],[519250,-3.35],[519750,-3.41],[520250,-3.6],[520750,-3.12],[521250,-3.67],[521750,-3.44],[522250,-3.58],[522750,-4.7],[523250,-4.61],[523750,-4.3],[524250,-4.4],[524750,-4.84],[525250,-4.49],[525750,-4.93],[526250,-4.86],[526750,-4.62],[527250,-4.9],[527750,-4.58],[528250,-4.22],[528750,-4.44],[529250,-4.5],[529750,-5.3],[530250,-6.07],[530750,-6.75],[531250,-7.33],[531750,-7.12],[532250,-7.71],[532750,-7.48],[533250,-7.71],[533750,-7.24],[534250,-7.2],[534750,-6.64],[535750,-6.99],[536250,-6.76],[536750,-6.82],[537250,-6.76],[537750,-6.47],[538250,-7.53],[538750,-7.77],[539250,-7.56],[539750,-7.46],[540750,-7.55],[541250,-7.43],[541750,-7.28],[542250,-7.1],[542750,-7.24],[543750,-7.35],[544250,-7.64],[544750,-8.13],[545250,-8.12],[545750,-8.14],[546750,-7.91],[547250,-7.17],[547750,-6.82],[548250,-7.17],[548750,-7.2],[549250,-6.81],[549750,-6.14],[550250,-5.35],[550750,-5.58],[551250,-6.28],[551750,-6.48],[552250,-6.94],[552750,-6.29],[553250,-5.83],[553750,-5.07],[554250,-4.68],[554750,-4.28],[555250,-3.35],[555750,-3.17],[556250,-4.44],[556750,-4.41],[557250,-5.01],[557750,-5.44],[558250,-5.66],[558750,-6.51],[559250,-6.62],[559750,-5.75],[560250,-5.46],[560750,-5.11],[561250,-4.57],[561750,-4.36],[562250,-3.85],[562750,-3.53],[563250,-3.2],[563750,-2.84],[564250,-2.43],[564750,-2.23],[565250,-2.24],[565750,-1.84],[566250,-1.84],[566750,-1.73],[567250,-1.5],[567750,-1.68],[568250,-1.46],[568750,-1.62],[569250,-1.35],[569750,-1.53],[570250,-1.53],[570750,-1.45],[571250,-1.44],[571750,-1.55],[572250,-1.83],[572750,-1.43],[573250,-1.89],[573750,-1.32],[574250,-1.49],[574750,-1.23],[575250,-1.17],[575750,-1.52],[576250,-1.73],[576750,-1.96],[577250,-2.07],[577750,-1.89],[578250,-1.54],[578750,-1.0],[579250,-1.08],[579750,-1.11],[580250,-1.89],[580750,-2.92],[581250,-3.45],[581750,-4.17],[582250,-4.81],[582750,-6.01],[583250,-7.03],[583750,-6.89],[584250,-5.9],[584750,-5.75],[585250,-6.1],[585750,-5.49],[586750,-6.52],[587250,-6.73],[587750,-6.11],[588250,-5.18],[588750,-4.62],[589250,-4.05],[589750,-3.48],[590250,-3.47],[590750,-4.99],[591250,-5.92],[591750,-5.68],[592250,-5.3],[593250,-5.09],[593750,-4.63],[594250,-4.32],[594750,-3.89],[595250,-4.42],[595750,-5.44],[596750,-6.31],[597250,-6.7],[597750,-6.42],[598750,-5.54],[599250,-5.35],[600250,-4.99],[600750,-5.18],[601250,-4.23],[602250,-4.33],[602750,-4.19],[603250,-4.22],[604250,-3.92],[604750,-3.51],[605750,-3.47],[606250,-3.21],[606750,-2.94],[607250,-2.35],[608250,-2.01],[608750,-1.74],[609250,-1.37],[609750,-1.09],[610250,-1.26],[610750,-1.47],[611750,-1.43],[612250,-1.46],[612750,-1.04],[613250,-1.35],[613750,-1.04],[614250,-1.3],[615250,-0.97],[615750,-1.28],[616250,-1.46],[616750,-1.94],[617750,-2.28],[618250,-1.79],[618750,-2.29],[619750,-2.38],[620250,-1.96],[620750,-1.95],[621750,-2.59],[622250,-2.52],[623250,-2.84],[623750,-2.63],[624750,-2.69],[625250,-2.2],[626250,-3.19],[626750,-4.42],[627750,-5.54],[628250,-7.17],[629250,-8.37],[630750,-8.72],[631750,-8.8],[633250,-8.24],[634750,-8.9],[635750,-8.92],[637250,-8.39],[638750,-8.68],[639750,-8.84],[641250,-8.86],[642750,-8.21],[643750,-7.73],[645250,-7.68],[646250,-7.71],[647250,-7.82],[648250,-7.46],[649750,-7.07],[650750,-7.47],[651750,-7.29],[652750,-7.72],[653750,-7.92],[654750,-7.58],[655750,-6.87],[656750,-6.71],[657250,-7.38],[658250,-7.52],[659250,-8.36],[659750,-8.02],[660750,-8.64],[661750,-8.3],[662750,-8.0],[663750,-7.82],[664250,-8.42],[665250,-8.94],[665750,-9.05],[666750,-9.03],[667750,-8.95],[668250,-8.89],[669250,-8.31],[669750,-7.24],[670750,-7.28],[671250,-7.62],[671750,-8.16],[672250,-8.25],[672750,-7.99],[673750,-7.68],[674250,-7.51],[674750,-7.05],[675250,-6.54],[675750,-5.94],[676250,-5.89],[676750,-6.71],[677250,-7.34],[677750,-6.9],[678250,-5.65],[678750,-4.67],[679250,-5.15],[679750,-5.95],[680250,-6.46],[680750,-7.18],[681250,-6.95],[681750,-6.02],[682250,-5.58],[682750,-5.2],[683250,-5.34],[683750,-5.46],[684250,-5.23],[684750,-4.83],[685250,-4.65],[685750,-4.61],[686250,-4.41],[686750,-4.02],[687250,-3.73],[687750,-3.5],[688250,-3.4],[688750,-3.5],[689250,-3.53],[689750,-3.14],[690250,-3.05],[690750,-2.82],[691250,-2.51],[691750,-2.73],[692250,-2.5],[692750,-2.21],[693250,-1.6],[693750,-1.71],[694250,-1.95],[694750,-2.0],[695250,-1.89],[695750,-1.92],[696250,-1.81],[696750,-1.96],[697250,-1.69],[697750,-1.91],[698250,-1.84],[698750,-2.09],[699250,-2.55],[699750,-2.49],[700250,-2.6],[700750,-2.31],[701250,-2.16],[701750,-1.9],[702250,-2.4],[702750,-2.49],[703250,-2.36],[703750,-2.62],[704250,-3.05],[704750,-3.21],[705250,-3.21],[705750,-3.46],[706250,-3.75],[706750,-3.7],[707250,-3.67],[707750,-3.56],[708250,-3.5],[709250,-4.02],[709750,-3.88],[710250,-4.06],[710750,-4.0],[711250,-4.05],[712250,-4.19],[712750,-4.29],[713250,-3.9],[714250,-4.02],[714750,-4.23],[715250,-5.2],[716250,-5.26],[716750,-5.59],[717750,-6.23],[718250,-6.47],[719250,-6.92],[720250,-7.13],[720750,-7.9],[721750,-8.77],[722750,-8.32],[723250,-7.14],[724250,-5.75],[724750,-5.18],[725750,-5.07],[726750,-6.1],[727250,-5.96],[727750,-6.05],[728750,-5.83],[729250,-5.69],[730250,-5.31],[730750,-5.23],[731250,-5.28],[731750,-4.85],[732750,-4.2],[733250,-3.79],[733750,-3.93],[734250,-3.95],[734750,-4.15],[735250,-3.99],[735750,-3.72],[736250,-4.03],[736750,-4.47],[737250,-4.52],[737750,-4.76],[738250,-5.38],[738750,-5.62],[739250,-6.27],[739750,-7.16],[740250,-8.08],[740750,-8.24],[741250,-8.25],[742250,-8.47],[742750,-8.6],[743250,-8.95],[743750,-8.84],[744750,-8.67],[745250,-8.41],[745750,-8.56],[746250,-8.56],[746750,-8.62],[747750,-8.63],[748250,-8.69],[748750,-8.6],[749250,-8.44],[749750,-8.32],[750250,-8.5],[750750,-8.58],[751250,-8.59],[751750,-8.42],[752750,-8.37],[753250,-8.24],[753750,-7.97],[754250,-7.79],[754750,-7.54],[755250,-7.22],[756250,-6.25],[756750,-5.5],[757250,-5.09],[757750,-5.3],[758250,-5.77],[758750,-6.07],[759250,-6.43],[759750,-7.12],[760250,-7.27],[761250,-7.33],[761750,-6.72],[762250,-5.78],[763250,-5.16],[763750,-4.72],[764250,-4.76],[765250,-5.1],[765750,-5.56],[766250,-6.22],[766750,-6.4],[767750,-6.0],[768250,-5.33],[769250,-4.54],[769750,-3.84],[770750,-3.8],[771250,-3.93],[771750,-4.32],[772750,-4.52],[773250,-4.13],[773750,-3.82],[774750,-3.47],[775250,-2.96],[776250,-2.69],[776750,-2.7],[777750,-2.67],[778250,-2.34],[778750,-2.17],[779750,-2.13],[780250,-2.17],[780750,-2.37],[781750,-2.28],[782250,-1.84],[782750,-2.04],[783750,-1.7],[784250,-1.71],[784750,-1.15],[785250,-1.05],[786250,-1.04],[786750,-0.63],[787250,-0.54],[787750,-1.75],[788250,-2.37],[789250,-2.59],[789750,-3.09],[790250,-3.7],[790750,-4.27],[791750,-5.05],[792250,-5.61],[793250,-5.91],[793750,-6.51],[794750,-7.33],[795750,-8.23],[796250,-8.53],[797250,-8.73],[798250,-8.54],[799750,-8.88],[800750,-8.92],[801750,-8.82]].reverse(),INST=[[1850,-0.06],[1851,0.12],[1852,0.13],[1853,0.09],[1854,0.06],[1855,0.06],[1856,0.04],[1857,-0.11],[1858,-0.03],[1859,0.08],[1860,-0.03],[1861,-0.07],[1862,-0.18],[1863,0.01],[1864,-0.11],[1865,0.02],[1866,0.02],[1867,-0.0],[1868,0.0],[1869,0.04],[1870,0.03],[1871,-0.01],[1872,0.03],[1873,0.02],[1874,-0.02],[1875,-0.02],[1876,-0.07],[1877,0.26],[1878,0.35],[1879,0.05],[1880,0.04],[1881,0.12],[1882,0.06],[1883,0.01],[1884,-0.14],[1885,-0.11],[1886,-0.06],[1887,-0.14],[1888,-0.02],[1889,0.11],[1890,-0.15],[1891,-0.04],[1892,-0.15],[1893,-0.14],[1894,-0.13],[1895,-0.09],[1896,0.07],[1897,0.1],[1898,-0.13],[1899,0.0],[1900,0.12],[1901,0.06],[1902,-0.08],[1903,-0.18],[1904,-0.24],[1905,-0.05],[1906,0.04],[1907,-0.15],[1908,-0.16],[1909,-0.18],[1910,-0.17],[1911,-0.18],[1912,-0.12],[1913,-0.11],[1914,0.09],[1915,0.16],[1916,-0.06],[1917,-0.19],[1918,-0.07],[1919,0.03],[1920,0.06],[1921,0.12],[1922,0.02],[1923,0.04],[1924,0.04],[1925,0.07],[1926,0.23],[1927,0.13],[1928,0.15],[1929,-0.04],[1930,0.18],[1931,0.25],[1932,0.21],[1933,0.03],[1934,0.18],[1935,0.15],[1936,0.19],[1937,0.34],[1938,0.34],[1939,0.32],[1940,0.43],[1941,0.39],[1942,0.36],[1943,0.36],[1944,0.5],[1945,0.4],[1946,0.24],[1947,0.27],[1948,0.23],[1949,0.21],[1950,0.13],[1951,0.3],[1952,0.37],[1953,0.43],[1954,0.24],[1955,0.16],[1956,0.09],[1957,0.32],[1958,0.34],[1959,0.31],[1960,0.24],[1961,0.34],[1962,0.29],[1963,0.32],[1964,0.05],[1965,0.15],[1966,0.21],[1967,0.24],[1968,0.19],[1969,0.33],[1970,0.27],[1971,0.15],[1972,0.26],[1973,0.41],[1974,0.18],[1975,0.25],[1976,0.14],[1977,0.46],[1978,0.36],[1979,0.45],[1980,0.55],[1981,0.61],[1982,0.39],[1983,0.58],[1984,0.4],[1985,0.41],[1986,0.45],[1987,0.6],[1988,0.64],[1989,0.54],[1990,0.72],[1991,0.7],[1992,0.48],[1993,0.52],[1994,0.59],[1995,0.73],[1996,0.63],[1997,0.78],[1998,0.93],[1999,0.68],[2000,0.69],[2001,0.85],[2002,0.9],[2003,0.9],[2004,0.82],[2005,0.96],[2006,0.93],[2007,0.95],[2008,0.82],[2009,0.95],[2010,1.04],[2011,0.89],[2012,0.93],[2013,0.98],[2014,1.03],[2015,1.18],[2016,1.29],[2017,1.2],[2018,1.12],[2019,1.25],[2020,1.28],[2021,1.12],[2022,1.16],[2023,1.45],[2024,1.55],[2025,1.44]];
 const A=D.concat([[0,0,"Today","2025",14.6,15.1,15.6,426]]);
 const N=A.length,NOW=15.1,LGM=7.8;
-const IP={Ordovician:"Life is booming in the oceans: trilobites, early fish and the first reefs. Tiny moss-like plants start to colonize land.",Silurian:"Coral reefs spread and jawed fish appear. The first plants with veins (vascular plants) grow on land.",Devonian:"The Age of Fishes. The first forests grow on land.",Carboniferous:"Vast swamp forests grow, and their remains become today's coal. The first reptiles appear.",Permian:"The supercontinent Pangaea is assembled. Mammal ancestors (synapsids) are the top land animals.",Triassic:"Life slowly recovers from the worst extinction in Earth's history. The first mammals appear.",Jurassic:"Dinosaurs dominate the land as Pangaea starts to break apart.",Cretaceous:"Flowering plants spread across the land and sea levels are high.",Paleogene:"With the big dinosaurs gone, mammals spread and diversify.",Neogene:"Grasslands spread, and the continents settle close to where they are today.",Quaternary:"Ice ages come and go in regular cycles driven by changes in Earth's orbit."};
-const IS={"Tremadocian":"Start of this record. Life is booming in the oceans while most land is bare rock.","Hirnantian":"A short, sharp ice age. It triggers the Late Ordovician mass extinction, the first of the Big Five.","Ludfordian":"The hottest stage of the Paleozoic in this record.","Frasnian":"A warm world of huge reefs. It ends with the Late Devonian extinction, which wipes out most reef builders.","Famennian":"After the Late Devonian extinction. Early four-legged animals (tetrapods) live in shallow waters.","Visean":"The Late Paleozoic Ice Age takes hold: ice sheets spread across the southern supercontinent, Gondwana.","Serpukhovian":"Deep in the Late Paleozoic Ice Age, one of the coldest stretches of the past 485 million years.","Gzhelian":"Peak swamp-forest world. Griffinflies like Meganeura reach wingspans of about 70 cm.","Changhsingian":"Last stage of the Permian. It ends 252 million years ago with the Great Dying, when huge Siberian eruptions wipe out most ocean species.","Induan":"Just after the Great Dying. Extreme heat makes the tropics too hot for many animals.","Carnian":"A long wet spell, the Carnian Pluvial Episode. The first dinosaurs appear around this time.","Rhaetian":"Ends 201 million years ago with the end-Triassic extinction, linked to giant eruptions as Pangaea rifts apart.","Toarcian":"The oceans lose much of their oxygen in the Toarcian Oceanic Anoxic Event.","Tithonian":"Archaeopteryx, one of the earliest birds, lives in what is now Germany.","Turonian":"The hottest stage in the whole record. No permanent polar ice, and a shallow sea splits North America in two.","Maastrichtian":"T. rex and Triceratops live here. It ends 66 million years ago when an asteroid hits Mexico and wipes out the non-bird dinosaurs.","Selandian/Danian":"Right after the asteroid. Mammals start filling the empty niches.","PETM":"A sudden release of carbon warms Earth by several degrees within several thousand years. Often called the best natural comparison for today's warming.","Ypresian":"The Early Eocene is so warm that palms and crocodile relatives live near the Arctic.","Rupelian":"Antarctica freezes over: a permanent ice sheet forms about 34 million years ago.","Burdigalian":"Leads into the Miocene Climatic Optimum, a warm spell about 17 to 15 million years ago.","Langhian":"The Miocene Climatic Optimum, a warm spell about 17 to 15 million years ago.","Messinian":"The Mediterranean Sea nearly dries up. The earliest known human-line apes appear in Africa around this time.","Piacenzian":"The warm Pliocene. Big ice sheets have not yet formed in the Northern Hemisphere.","Gelasian":"The ice ages begin as ice sheets grow in the north. Our genus, Homo, appears in Africa around this time.","Calabrian":"Homo erectus spreads out of Africa into Asia.","Chibanian":"Ice ages now swing in roughly 100,000-year cycles. Homo sapiens appears in Africa about 300,000 years ago.","Upper Pleistocene":"The last ice age. At its peak 20,000 years ago Earth averaged about {LGM}, with ice sheets over North America and northern Europe. Modern humans spread across the world.","Holocene":"The stable climate since the last ice age ended 11,700 years ago. Farming, cities and writing all appear.","2025":"About {D} warmer than the 1850 to 1900 average, after roughly 150 years of burning fossil fuels. Natural shifts this large usually took thousands of years."};
-const ICO={Ordovician:"ripple",Silurian:"plant",Devonian:"fish",Carboniferous:"trees",Permian:"mountain",Triassic:"paw",Jurassic:"feather",Cretaceous:"flower",Paleogene:"paw",Neogene:"leaf",Quaternary:"snowflake",Today:"temperature"};
+const IP={Ordovician:"Life is booming in the oceans: trilobites, early fish and the first reefs. Tiny moss-like plants start to colonize land.",Silurian:"Coral reefs spread and jawed fish appear. The first plants with veins grow on land.",Devonian:"The Age of Fishes. The first forests grow on land.",Carboniferous:"Vast swamp forests grow, and their remains become today's coal. The first reptiles appear.",Permian:"The supercontinent Pangaea is assembled. Mammal ancestors are the top land animals.",Triassic:"Life slowly recovers from the worst extinction in Earth's history. The first mammals appear.",Jurassic:"Dinosaurs dominate the land as Pangaea starts to break apart.",Cretaceous:"Flowering plants spread across the land and sea levels are high.",Paleogene:"With the big dinosaurs gone, mammals spread and diversify.",Neogene:"Grasslands spread, and the continents settle close to where they are today.",Quaternary:"Ice ages come and go in regular cycles driven by changes in Earth's orbit."};
+const IS={"Tremadocian":"Start of this record. Life is booming in the oceans while most land is bare rock.","Hirnantian":"A short, sharp ice age. It triggers the Late Ordovician mass extinction, the first of the Big Five.","Ludfordian":"The hottest stage of the Paleozoic in this record.","Frasnian":"A warm world of huge reefs. It ends with the Late Devonian extinction, which wipes out most reef builders.","Famennian":"After the Late Devonian extinction. Early four-legged animals live in shallow waters.","Visean":"The Late Paleozoic Ice Age takes hold: ice sheets spread across the southern supercontinent, Gondwana.","Serpukhovian":"Deep in the Late Paleozoic Ice Age, one of the coldest stretches of the past 485 million years.","Gzhelian":"Peak swamp-forest world. Griffinflies like Meganeura reach wingspans of about 70 cm.","Changhsingian":"Last stage of the Permian. It ends 252 million years ago with the Great Dying, when huge Siberian eruptions wipe out most ocean species.","Induan":"Just after the Great Dying. Extreme heat makes the tropics too hot for many animals.","Carnian":"A long wet spell, the Carnian Pluvial Episode. The first dinosaurs appear around this time.","Rhaetian":"Ends 201 million years ago with the end-Triassic extinction, linked to giant eruptions as Pangaea rifts apart.","Toarcian":"The oceans lose much of their oxygen in the Toarcian Oceanic Anoxic Event.","Tithonian":"Archaeopteryx, one of the earliest birds, lives in what is now Germany.","Turonian":"The hottest stage in the whole record. No permanent polar ice, and a shallow sea splits North America in two.","Maastrichtian":"T. rex and Triceratops live here. It ends 66 million years ago when an asteroid hits Mexico and wipes out the non-bird dinosaurs.","Selandian/Danian":"Right after the asteroid. Mammals start filling the empty niches.","PETM":"A sudden release of carbon warms Earth by several degrees within several thousand years. Often called the best natural comparison for today's warming.","Ypresian":"The Early Eocene is so warm that palms and crocodile relatives live near the Arctic.","Rupelian":"Antarctica freezes over: a permanent ice sheet forms about 34 million years ago.","Burdigalian":"Leads into the Miocene Climatic Optimum, a warm spell about 17 to 15 million years ago.","Langhian":"The Miocene Climatic Optimum, a warm spell about 17 to 15 million years ago.","Messinian":"The Mediterranean Sea nearly dries up. The earliest known human-line apes appear in Africa around this time.","Piacenzian":"The warm Pliocene. Big ice sheets have not yet formed in the Northern Hemisphere.","Gelasian":"The ice ages begin as ice sheets grow in the north. Our genus, Homo, appears in Africa around this time.","Calabrian":"Homo erectus spreads out of Africa into Asia.","Chibanian":"Ice ages now swing in roughly 100,000-year cycles. Homo sapiens appears in Africa about 300,000 years ago.","Upper Pleistocene":"The last ice age. At its peak 20,000 years ago Earth averaged about {LGM}, with ice sheets over North America and northern Europe. Modern humans spread across the world.","Holocene":"The stable climate since the last ice age ended 11,700 years ago. Farming, cities and writing all appear.","2025":"About {D} warmer than the 1850 to 1900 average, after roughly 150 years of burning fossil fuels. Natural shifts this large usually took thousands of years."};
 const AB={Ordovician:"Ord",Silurian:"Sil",Devonian:"Dev",Carboniferous:"Carb",Permian:"Perm",Triassic:"Tri",Jurassic:"Jur",Cretaceous:"Cret",Paleogene:"Paleo",Neogene:"Neo",Quaternary:"Ice ages",Today:"Now"};
 const EXT=["Hirnantian","Frasnian","Changhsingian","Rhaetian","Maastrichtian"];
 const SN=["Coldhouse","Coolhouse","Transitional","Warmhouse","Hothouse"];
@@ -371,7 +421,6 @@ const BC=["#5aaeff","#8fd8ee","#cfc7d9","#ffa477","#ff5a4a"];
 const SKY=["#0f3a66","#145a73","#4a4658","#7a3420","#8c1d1d"];
 const st=t=>t<18?0:t<22?1:t<25?2:t<28?3:4;
 const ix=s=>A.findIndex(r=>r[3]===s);
-const ERAS=[["Paleozoic","Tremadocian",0,34,"ripple"],["Mesozoic","Induan",35,62,"feather"],["Cenozoic","Selandian/Danian",63,79,"paw"],["Ice ages","Gelasian",80,84,"snowflake"],["Today","2025",85,85,"temperature"],["Hottest","Turonian",-1,-1,"flame"],["Coldest","Upper Pleistocene",-1,-1,"snowflake"]];
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 let U="C",S=-1;
@@ -391,155 +440,203 @@ function when(r){
  return [(Math.round(m*1000)).toLocaleString("en-US")+",000","years ago",span];
 }
 function pillTxt(r){if(r[2]==="Today")return "2025";if(r[3]==="Holocene")return "Last 11,700 yrs";const m=(r[0]+r[1])/2;return m>=1?m.toFixed(1)+" Mya":Math.round(m*1000)+"k yrs ago";}
-function lasted(r){if(r[2]==="Today")return ["1 yr","this reading"];const d=r[1]-r[0];return [d>=1?d.toFixed(1)+"M yrs":d>=0.1?Math.round(d*1000)+"k yrs":(d*1000).toFixed(1)+"k yrs",r[3]==="Holocene"?"so far":"this stage"];}
+function lasted(r){if(r[2]==="Today")return "1 yr";const d=r[1]-r[0];return d>=1?d.toFixed(1)+"M yrs":d>=0.1?Math.round(d*1000)+"k yrs":(d*1000).toFixed(1)+"k yrs";}
 const rgb=c=>"rgb("+c.join(",")+")";
 const TS=[[11,[8,48,107]],[16,[66,146,198]],[21,[222,235,247]],[25,[254,224,210]],[30,[239,59,44]],[36,[103,0,13]]];
 const AS=[[-0.5,[8,48,107]],[-0.2,[66,146,198]],[0.15,[222,235,247]],[0.5,[254,224,210]],[1.0,[239,59,44]],[1.5,[103,0,13]]];
 function tcol(t,s){s=s||TS;if(t<=s[0][0])return rgb(s[0][1]);for(let i=1;i<s.length;i++)if(t<=s[i][0]){const a=s[i-1],b=s[i],f=(t-a[0])/(b[0]-a[0]);return rgb(a[1].map((v,j)=>Math.round(v+(b[1][j]-v)*f)));}return rgb(s[s.length-1][1]);}
+function nice(lo,hi){const raw=(hi-lo)/5,mag=10**Math.floor(Math.log10(raw)),stp=[1,2,5,10].map(m=>m*mag).find(x=>x>=raw);const t=[];for(let v=Math.ceil(lo/stp)*stp;v<=hi+1e-9;v+=stp)t.push(+v.toFixed(6));return t;}
+const scrollTo=id=>$(id).scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"start"});
 
-const dev=$("dev"),track=$("track");
 $("stripes").innerHTML=A.map((r,i)=>'<button tabindex="-1" data-i="'+i+'" style="background:'+tcol(r[5])+'" aria-label="'+r[3]+'"></button>').join("");
-const pos=i=>((i+.5)/N*100).toFixed(2)+"%";
-$("slab").innerHTML='<span style="left:0">485M years ago</span><span style="left:'+pos(ix("Turonian"))+';transform:translateX(-50%)">Hottest</span><span class="r" style="right:0">Today</span>';
-$("stripes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go(+b.dataset.i,false);$("explore").scrollIntoView({behavior:RM.matches?"auto":"smooth"});});
+$("lgsc").style.background="linear-gradient(90deg,"+TS.map(s=>rgb(s[1])).join(",")+")";
+$("stripes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;go(+b.dataset.i,false);scrollTo("explore");});
 $("istr").innerHTML=INST.map(p=>'<span style="background:'+tcol(p[1],AS)+'"></span>').join("");
 
+/* guided tour */
+const TOUR=[["Tremadocian","A hot start","485 million years ago Earth is far warmer than today. Life is almost all in the oceans, and the land is mostly bare rock."],
+["Hirnantian","A sudden ice age","Around 444 million years ago temperatures drop sharply, glaciers spread across the south, and the first of the five great mass extinctions follows."],
+["Serpukhovian","The long ice age","About 330 million years ago huge swamp forests have pulled CO₂ out of the air. Ice sheets cover the southern continents: one of the coldest times in the record."],
+["Induan","The Great Dying","252 million years ago giant eruptions in Siberia pour out carbon. Temperatures jump by about 10°C and most ocean species die out."],
+["Turonian","The hottest time","About 92 million years ago the planet peaks. There is no permanent ice at the poles, and shallow seas flood the continents."],
+["Maastrichtian","The asteroid","66 million years ago an asteroid strikes what is now Mexico and ends the age of dinosaurs. Mammals take over."],
+["PETM","A burst of carbon","56 million years ago a sudden release of carbon warms Earth by several degrees in a few thousand years. The closest natural parallel to today."],
+["Rupelian","Antarctica freezes","About 34 million years ago, as CO₂ falls, a permanent ice sheet forms on Antarctica. Earth enters its cold mode."],
+["Upper Pleistocene","The last ice age","20,000 years ago Earth is about 6°C colder than before industry, and ice sheets cover Canada and northern Europe."],
+["2025","Now","In about 150 years the planet has warmed 1.4°C. Natural shifts this large usually took thousands of years."]];
+let T=0;const tsvg=$("tsvg");let tg=null,tanim=0,tcur=null;
+$("tdots").innerHTML=TOUR.map((t,j)=>'<button data-j="'+j+'" aria-label="Step '+(j+1)+': '+t[1]+'"></button>').join("")+'<span class="tcount num" id="tcount"></span>';
+function drawTour(){const W=tsvg.clientWidth,H=+tsvg.getAttribute("height");if(!W)return;const L=4,R=4,TP=12,B=8,pw=W-L-R,ph=H-TP-B;
+ const sx=m=>L+(487-m)/487*pw,sy=t=>TP+(38-t)/(38-9)*ph,f=n=>n.toFixed(1);
+ const pts=A.map(r=>[sx(r[2]==="Today"?0:(r[0]+r[1])/2),sy(r[5])]);tg={pts};
+ const d=pts.map((p,i)=>(i?"L":"M")+f(p[0])+","+f(p[1])).join("");
+ tsvg.innerHTML='<defs><linearGradient id="tgr" gradientUnits="userSpaceOnUse" x1="0" y1="'+TP+'" x2="0" y2="'+(TP+ph)+'"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#eadff0"/><stop offset="1" stop-color="#5aaeff"/></linearGradient><clipPath id="tcl"><rect id="tcr" x="0" y="0" height="'+H+'" width="0"/></clipPath></defs><line x1="0" x2="'+W+'" y1="'+f(sy(NOW))+'" y2="'+f(sy(NOW))+'" stroke="rgba(255,255,255,.35)" stroke-dasharray="4 4"/><path d="'+d+'" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="2"/><path d="'+d+'" fill="none" stroke="url(#tgr)" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#tcl)"/><g id="tmk"><line y1="0" y2="'+H+'" stroke="#fff" stroke-width="1" opacity=".5"/><circle r="7" fill="#fff" stroke="rgba(0,0,0,.4)" stroke-width="3"/></g>';
+ tcur=null;placeTour(false);}
+function placeTour(anim){if(!tg)return;const p=tg.pts[ix(TOUR[T][0])],mk=$("tmk"),cr=$("tcr");if(!mk)return;
+ const from=tcur||p,t0=performance.now(),dur=anim&&!RM.matches?450:0;cancelAnimationFrame(tanim);
+ const fr=now=>{const q=dur?Math.min(1,(now-t0)/dur):1,e=1-(1-q)**3,x=from[0]+(p[0]-from[0])*e,y=from[1]+(p[1]-from[1])*e;mk.setAttribute("transform","translate("+x.toFixed(1)+","+y.toFixed(1)+")");mk.firstChild.setAttribute("y1",(-y).toFixed(1));mk.firstChild.setAttribute("y2",(+tsvg.getAttribute("height")-y).toFixed(1));cr.setAttribute("width",x.toFixed(1));tcur=[x,y];if(q<1)tanim=requestAnimationFrame(fr);};
+ tanim=requestAnimationFrame(fr);if(!dur)fr(t0);}
+function tour(j,anim){T=Math.max(0,Math.min(TOUR.length-1,j));const t=TOUR[T],i=ix(t[0]),r=A[i],w=when(r);
+ $("tdate").textContent=r[2]==="Today"?"2025 · measured":w[0]+" "+w[1]+" · "+(r[2]==="Quaternary"?"Ice ages":r[2]);
+ $("ttitle").textContent=t[1];$("ttemp").textContent=f1(r[5]);
+ const p=T>0?A[ix(TOUR[T-1][0])][5]:null;$("tchg").textContent=p==null?SN[st(r[5])]:(r[5]-p>=0?"▲ ":"▼ ")+dd(Math.abs(r[5]-p))+" vs previous";
+ $("ttext").textContent=t[2];$("tcount").textContent=(T+1)+" of "+TOUR.length;
+ [...$("tdots").querySelectorAll("button")].forEach((b,k)=>b.setAttribute("aria-current",String(k===T)));
+ $("tcard").style.setProperty("--tsky",SKY[st(r[5])]);
+ $("tprev").style.visibility=T===0?"hidden":"visible";
+ $("tnext").innerHTML=T===TOUR.length-1?'Explore any time<i class="ti ti-arrow-down" aria-hidden="true"></i>':'Next<i class="ti ti-arrow-right" aria-hidden="true"></i>';
+ placeTour(anim);}
+$("tnext").onclick=()=>{if(T===TOUR.length-1)scrollTo("explore");else tour(T+1,true);};
+$("tprev").onclick=()=>tour(T-1,true);
+$("tdots").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tour(+b.dataset.j,true);});
+$("tgo").onclick=()=>{go(ix(TOUR[T][0]),false);scrollTo("explore");};
+$("tcard").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();tour(T+1,true);}else if(e.key==="ArrowLeft"){e.preventDefault();tour(T-1,true);}});
+let sx0=null,sy0=0;$("tcard").addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;sx0=e.clientX;sy0=e.clientY;});
+$("tcard").addEventListener("pointerup",e=>{if(sx0==null)return;const dx=e.clientX-sx0,dy=e.clientY-sy0;sx0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)tour(T+(dx<0?1:-1),true);});
+new ResizeObserver(drawTour).observe(tsvg);
+
+/* explorer */
+const dev=$("dev"),track=$("track");
 track.innerHTML=A.map((r,i)=>{const h=Math.max(8,Math.min(100,r[5]/40*100));const first=i===0||A[i-1][2]!==r[2];const lbl=r[2]==="Today"?"2025, "+r[5]+"°C":r[3]+" stage, "+pillTxt(r)+", "+r[5]+"°C";return '<button class="b" tabindex="-1" data-i="'+i+'" aria-label="'+lbl+'">'+(EXT.includes(r[3])?'<u aria-hidden="true"><i class="ti ti-skull"></i></u>':'')+'<span class="f" style="height:'+h+'%;background:'+BC[st(r[5])]+'"></span>'+(first?'<em>'+AB[r[2]]+'</em>':'')+'</button>';}).join("");
 const bars=[...track.children];
-$("chips").innerHTML=ERAS.map((e,j)=>'<button class="chip" data-j="'+j+'"><i class="ti ti-'+e[4]+'" aria-hidden="true"></i>'+e[0]+'</button>').join("");
-const chips=[...$("chips").children];
-const G0=5,G1=41,gpos=t=>((t-G0)/(G1-G0)*100);
-const segs=[[G0,18],[18,22],[22,25],[25,28],[28,G1]];
-$("gauge").innerHTML=segs.map((s,k)=>'<span style="flex:'+(s[1]-s[0])+';background:'+BC[k]+'"></span>').join("")+'<span class="tick" style="left:'+gpos(LGM)+'%"></span><span class="tick" style="left:'+gpos(NOW)+'%"></span><span class="mk" id="mk"></span>';
-function gl(){$("gl").innerHTML='<span style="left:'+gpos(LGM)+'%;transform:translateX(-30%)">Ice age '+cv(LGM).toFixed(0)+'°</span><span style="left:'+gpos(NOW)+'%;transform:translateX(-20%)">Today '+cv(NOW).toFixed(0)+'°</span><span style="right:0">'+cv(G1).toFixed(0)+'°</span>';}
+function step(){return (bars[1].offsetLeft-bars[0].offsetLeft)||26;}
+function render(i){
+ if(i===S)return;S=i;const r=A[i],s=st(r[5]),w=when(r);
+ dev.style.setProperty("--sky",SKY[s]);
+ $("kp").textContent=r[2]==="Today"?"Today":r[3]+" stage · "+r[2]+" period";
+ $("kx").hidden=!EXT.includes(r[3]);
+ $("dBig").textContent=w[0];$("dUnit").textContent=w[1];$("dSub").textContent=w[2];
+ $("tp").textContent=f1(r[5]);$("std").style.background=BC[s];$("stn").textContent=SN[s];
+ const d=r[5]-NOW;$("dlt").textContent=r[2]==="Today"?"Reference year":(Math.abs(d)<0.05?"Same as today":(d>0?"+":"−")+dd(Math.abs(d))+" vs today");
+ $("sR").textContent=r[2]==="Today"?"±"+dd(0.5):cv(r[4]).toFixed(0)+"–"+cv(r[6]).toFixed(0)+"°"+U;
+ $("sC").textContent=r[7].toLocaleString("en-US")+" ppm";$("sL").textContent=lasted(r);
+ $("iP").textContent=(IS[r[3]]||IP[r[2]]).replace("{LGM}",f1(LGM)).replace("{D}",dd(1.4));
+ $("pill").textContent=pillTxt(r);
+ bars.forEach((b,k)=>b.classList.toggle("on",k===i));
+ try{localStorage.setItem("dt-i",i);}catch(e){}
+}
+function jump(x){track.style.scrollBehavior="auto";track.scrollLeft=x;track.style.scrollBehavior="";}
+function go(i,smooth){i=Math.max(0,Math.min(N-1,i));const sm=smooth&&!RM.matches;if(sm){track.scrollTo({left:i*step(),behavior:"smooth"});clearTimeout(go.t);go.t=setTimeout(()=>render(i),700);}else{jump(i*step());render(i);}}
+let raf=0;
+track.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=Math.max(0,Math.min(N-1,Math.round(track.scrollLeft/step())));if(i!==S)render(i);});},{passive:true});
+track.addEventListener("click",e=>{const b=e.target.closest(".b");if(b)go(+b.dataset.i,true);});
+track.addEventListener("keydown",e=>{const k={ArrowLeft:S-1,ArrowRight:S+1,Home:0,End:N-1}[e.key];if(k!=null){e.preventDefault();go(k,true);}});
+$("prev").onclick=()=>go(S-1,true);$("next").onclick=()=>go(S+1,true);
+new ResizeObserver(()=>{if(S>=0)jump(S*step());}).observe(track);
 
-function nice(lo,hi){const raw=(hi-lo)/5,mag=10**Math.floor(Math.log10(raw)),stp=[1,2,5,10].map(m=>m*mag).find(x=>x>=raw);const t=[];for(let v=Math.ceil(lo/stp)*stp;v<=hi+1e-9;v+=stp)t.push(+v.toFixed(6));return t;}
+/* one day */
+const EV=[[485,"Start of this record. Life fills the oceans"],[445,"A sudden ice age and the first mass extinction"],[385,"The first forests"],[330,"The long ice age of the coal swamps"],[252,"The Great Dying"],[231,"The first dinosaurs"],[92,"The hottest time in the record"],[66,"An asteroid ends the dinosaurs"],[34,"Antarctica freezes over"],[2.6,"The ice ages begin"],[0.3,"Homo sapiens appears"],[0.0117,"The last ice age ends; farming begins soon after"],[0.000175,"Thermometers, 1850 to today"]];
+const secOf=m=>(485-m)/485*86400,ageOf=s=>485-s/86400*485;
+const pad=n=>String(n).padStart(2,"0");
+function clk(s){const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;if(86400-s<0.5)return "23:59:59.97";if(86400-s<600)return pad(h)+":"+pad(m)+":"+pad(Math.floor(x));return pad(h)+":"+pad(m);}
+function ageTxt(m){if(m>=1)return (m>=10?Math.round(m):m.toFixed(1))+" million years ago";if(m>0.0002){const y=m*1e6,q=y>=10000?1000:y>=1000?100:10;return (Math.round(y/q)*q).toLocaleString("en-US")+" years ago";}return "the last 175 years";}
+function stageAt(m){if(m<=0.0002)return N-1;for(let i=0;i<D.length;i++)if(m<=D[i][1]&&m>=D[i][0])return i;return m<=0.0002?N-1:D.length-1;}
+$("dbar").innerHTML='<div class="ln"></div>'+EV.map((e,j)=>'<button class="ev" data-j="'+j+'" style="left:'+(secOf(e[0])/864).toFixed(2)+'%" aria-label="'+e[1]+'"></button>').join("")+'<div class="nd" id="dnd"></div>';
+$("evl").innerHTML=EV.map((e,j)=>'<li><button data-j="'+j+'"><b>'+clk(secOf(e[0]))+'</b><span>'+e[1]+'</span></button></li>').join("");
+let dayEv=-1;
+function day(s,j){const m=Math.max(0,ageOf(s)),i=stageAt(m),r=A[i];$("clk").textContent=clk(s);
+ $("cl2").textContent=ageTxt(m)+" · "+f1(r[5]);
+ let k=j;if(k==null){let bd=1e9;EV.forEach((e,q)=>{const d=Math.abs(secOf(e[0])-s);if(d<bd){bd=d;k=q;}});if(bd>600)k=-1;}
+ dayEv=k;$("cl3").textContent=k>=0?EV[k][1]+".":(r[2]==="Today"?"The thermometer era.":r[3]+" stage, "+r[2]+" period.");
+ $("dnd").style.left=(s/864).toFixed(2)+"%";
+ [...$("evl").querySelectorAll("button")].forEach((b,q)=>b.setAttribute("aria-current",String(q===k)));}
+$("dsl").addEventListener("input",e=>day(+e.target.value*60));
+const pickEv=e=>{const b=e.target.closest("button");if(!b)return;const j=+b.dataset.j,s=secOf(EV[j][0]);$("dsl").value=Math.round(s/60);day(s,j);};
+$("evl").addEventListener("click",pickEv);$("dbar").addEventListener("click",pickEv);
+
+/* line charts */
 const PI='<i class="ti ti-player-play" aria-hidden="true"></i>',PP='<i class="ti ti-player-pause" aria-hidden="true"></i>';
 function chart(o){
  const svg=$(o.id),c={k:-1,pl:0,g:null};let drag=false;
  c.draw=()=>{
   const W=svg.clientWidth,H=+svg.getAttribute("height");if(!W)return;
   const L=40,R=12,T=20,B=26,pw=W-L-R,ph=H-T-B;
-  const yv=[];o.pts.forEach(p=>{yv.push(p[1]);if(p[2]!=null)yv.push(p[2],p[3]);});if(o.ref!=null)yv.push(o.ref);if(!o.abs)yv.push(0);
-  let lo=Math.min(...yv),hi=Math.max(...yv);const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
-  const sx=x=>L+(o.rev?(o.dom[0]-x)/(o.dom[0]-o.dom[1]):(x-o.dom[0])/(o.dom[1]-o.dom[0]))*pw;
-  const sy=y=>T+(hi-y)/(hi-lo)*ph;
+  const yv=[0];o.pts.forEach(p=>yv.push(p[1]));
+  let lo=Math.min(...yv),hi=Math.max(...yv);const pd=(hi-lo)*.08;lo-=pd;hi+=pd;
+  const sx=x=>L+(o.rev?(o.dom[0]-x)/(o.dom[0]-o.dom[1]):(x-o.dom[0])/(o.dom[1]-o.dom[0]))*pw,sy=y=>T+(hi-y)/(hi-lo)*ph;
   const px=o.pts.map(p=>sx(p[0]));c.g={sx,sy,L,pw,W,px};
-  const conv=o.abs?cv:(d=>U==="C"?d:d*1.8),inv=o.abs?(v=>U==="C"?v:(v-32)/1.8):(v=>U==="C"?v:v/1.8);
-  const tk=nice(conv(lo),conv(hi)),f=n=>n.toFixed(1),dec=tk.length>1&&tk[1]-tk[0]<1?1:0,id=o.id;
+  const tk=nice(U==="C"?lo:lo*1.8,U==="C"?hi:hi*1.8),f=n=>n.toFixed(1),dec=tk.length>1&&tk[1]-tk[0]<1?1:0,id=o.id;
   let s='<defs><linearGradient id="g'+id+'" gradientUnits="userSpaceOnUse" x1="0" y1="'+T+'" x2="0" y2="'+(T+ph)+'"><stop offset="0" stop-color="#ff5a4a"/><stop offset=".5" stop-color="#eadff0"/><stop offset="1" stop-color="#5aaeff"/></linearGradient><clipPath id="c'+id+'"><rect class="cr" x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
-  s+=tk.map(v=>{const y=f(sy(inv(v)));const lab=o.abs?v.toFixed(dec)+"°":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(dec)+"°";return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.09)"/><text x="'+(L-7)+'" y="'+(+y+4)+'" text-anchor="end" class="gt">'+lab+'</text>';}).join("");
+  s+=tk.map(v=>{const y=f(sy(U==="C"?v:v/1.8));return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.08)"/><text x="'+(L-7)+'" y="'+(+y+4)+'" text-anchor="end" class="gt">'+(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(dec)+'°</text>';}).join("");
   s+=o.ticks.map(v=>{const x=sx(v);return '<text x="'+f(x)+'" y="'+(H-6)+'" text-anchor="'+(x<L+20?"start":x>W-R-20?"end":"middle")+'" class="gt">'+o.xt(v)+'</text>';}).join("");
-  const hl=y=>'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 4"/>';
-  if(!o.abs)s+=hl(f(sy(0)));
-  if(o.ref!=null){const y=f(sy(o.ref));s+=hl(y)+'<text x="'+(W-R)+'" y="'+(+y-6)+'" text-anchor="end" class="gt">2025</text>';}
+  s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+f(sy(0))+'" y2="'+f(sy(0))+'" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 4"/>';
   const line=o.pts.map((p,i)=>(i?"L":"M")+f(px[i])+","+f(sy(p[1]))).join("");
-  s+='<g clip-path="url(#c'+id+')">';
-  if(o.pts[0][2]!=null){const up=o.pts.map((p,i)=>f(px[i])+","+f(sy(p[3]))),dn=o.pts.map((p,i)=>f(px[i])+","+f(sy(p[2]))).reverse();s+='<polygon points="'+up.concat(dn).join(" ")+'" fill="url(#g'+id+')" opacity=".2"/>';}
-  else s+='<path d="'+line+"L"+f(px[px.length-1])+","+(T+ph)+"L"+f(px[0])+","+(T+ph)+'Z" fill="url(#g'+id+')" opacity=".16"/>';
-  s+='<path d="'+line+'" fill="none" stroke="url(#g'+id+')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<g clip-path="url(#c'+id+')"><path d="'+line+"L"+f(px[px.length-1])+","+(T+ph)+"L"+f(px[0])+","+(T+ph)+'Z" fill="url(#g'+id+')" opacity=".15"/><path d="'+line+'" fill="none" stroke="url(#g'+id+')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
   s+=(o.ann||[]).map(a=>{let k=0,bd=1e9;o.pts.forEach((p,i)=>{const d=Math.abs(p[0]-a[0]);if(d<bd){bd=d;k=i;}});const x=px[k],y=sy(o.pts[k][1]),ty=a[2]>0?y-10:y+19;return '<circle cx="'+f(x)+'" cy="'+f(y)+'" r="3.5" fill="#fff"/><text x="'+f(x)+'" y="'+f(Math.max(T-6,Math.min(T+ph+2,ty)))+'" text-anchor="'+(x<L+40?"start":x>W-R-40?"end":"middle")+'" class="ga">'+a[1]+'</text>';}).join("");
   s+='</g><line class="xl" y1="'+T+'" y2="'+(T+ph)+'" stroke="#fff" stroke-width="1.5" opacity="0"/><circle class="xc" r="6" fill="#fff" stroke="rgba(0,0,0,.45)" stroke-width="3" opacity="0"/>';
-  svg.innerHTML=s;
-  if(o.note)$(o.note).textContent=o.note2();
-  c.set(o.cur?o.cur():(c.k>=0?c.k:o.pts.length-1));
+  svg.innerHTML=s;if(o.nid)$(o.nid).textContent=o.note();
+  c.set(c.k>=0?c.k:o.pts.length-1);
  };
  c.set=k=>{if(!c.g||k<0||!o.pts[k])return;c.k=k;const x=c.g.px[k],y=c.g.sy(o.pts[k][1]),l=svg.querySelector(".xl"),ci=svg.querySelector(".xc");
   if(l){l.setAttribute("x1",x);l.setAttribute("x2",x);l.setAttribute("opacity",".6");ci.setAttribute("cx",x);ci.setAttribute("cy",y);ci.setAttribute("opacity","1");}
   const t=o.read(k);$(o.y).textContent=t[0];$(o.v).textContent=t[1];};
  const near=x=>{const a=c.g.px;let k=0,bd=1e9;for(let i=0;i<a.length;i++){const d=Math.abs(a[i]-x);if(d<bd){bd=d;k=i;}}return k;};
- const pick=e=>{if(!c.g)return;c.stop();const b=svg.getBoundingClientRect(),k=near(e.clientX-b.left);if(o.pick)o.pick(k);else c.set(k);};
+ const pick=e=>{if(!c.g)return;c.stop();const b=svg.getBoundingClientRect();c.set(near(e.clientX-b.left));};
  svg.addEventListener("pointerdown",e=>{drag=true;try{svg.setPointerCapture(e.pointerId);}catch(_){}pick(e);});
- svg.addEventListener("pointermove",e=>{if(drag||(e.pointerType==="mouse"&&!o.pick))pick(e);});
+ svg.addEventListener("pointermove",e=>{if(drag||e.pointerType==="mouse")pick(e);});
  ["pointerup","pointercancel","pointerleave"].forEach(t=>svg.addEventListener(t,()=>{drag=false;}));
  const pb=$(o.play),lab=pb.getAttribute("aria-label");
  c.stop=()=>{if(c.pl){cancelAnimationFrame(c.pl);c.pl=0;}const r=svg.querySelector(".cr");if(r&&c.g)r.setAttribute("width",c.g.W);pb.innerHTML=PI;pb.setAttribute("aria-label",lab);};
- c.play=()=>{if(c.pl){c.stop();return;}if(!c.g)return;if(RM.matches){const k=o.pts.length-1;if(o.pick)o.pick(k);else c.set(k);return;}
-  const t0=performance.now(),r=svg.querySelector(".cr");pb.innerHTML=PP;pb.setAttribute("aria-label","Pause");let k=0;
-  const fr=now=>{const p=Math.min(1,(now-t0)/o.dur),e=p<.5?2*p*p:1-((-2*p+2)**2)/2,xe=c.g.L+e*c.g.pw;r.setAttribute("width",xe+1);
-   while(k<c.g.px.length-1&&c.g.px[k+1]<=xe)k++;if(o.pick)o.pick(k,true);c.set(k);
+ c.play=()=>{if(c.pl){c.stop();return;}if(!c.g)return;if(RM.matches){c.set(o.pts.length-1);return;}
+  const t0=performance.now(),r=svg.querySelector(".cr");pb.innerHTML=PP;pb.setAttribute("aria-label","Pause");let k=0,last=-1;
+  const fr=now=>{const p=Math.min(1,(now-t0)/o.dur),xe=c.g.L+p*c.g.pw;r.setAttribute("width",(xe+1).toFixed(1));
+   while(k<c.g.px.length-1&&c.g.px[k+1]<=xe)k++;if(k!==last){c.set(k);last=k;}
    if(p<1)c.pl=requestAnimationFrame(fr);else{c.pl=0;pb.innerHTML=PI;pb.setAttribute("aria-label",lab);}};
   c.pl=requestAnimationFrame(fr);};
  pb.onclick=c.play;
- const ro=new ResizeObserver(()=>{if(!c.pl)c.draw();});ro.observe(svg);
+ new ResizeObserver(()=>{if(!c.pl)c.draw();}).observe(svg);
  return c;
 }
-
-const deepC=chart({id:"dSvg",y:"dY",v:"dV",play:"dPlay",pts:A.map(r=>[r[2]==="Today"?0:(r[0]+r[1])/2,r[5],r[4],r[6]]),rev:true,abs:true,dom:[487,0],ticks:[400,300,200,100,0],xt:v=>v===0?"Now":v+"M",ann:[[335,"Ice age",-1],[251.9,"Great Dying",-1],[91.6,"Hottest",1]],ref:NOW,dur:7000,
- read:k=>{const r=A[k],w=when(r);return [r[2]==="Today"?"2025":w[0]+" "+w[1],f1(r[5])];},pick:(k,fromPlay)=>{if(k!==S)go(k,false,fromPlay);},cur:()=>S});
-const iceC=chart({id:"iSvg",y:"iY",v:"iV",play:"iPlay",pts:EDC,rev:true,abs:false,dom:[802000,0],ticks:[800000,600000,400000,200000,0],xt:v=>v===0?"Now":(v/1000)+"k",ann:[[128662,"Warm peak",1],[21000,"Ice age peak",-1]],dur:9000,
- note:"iN",note2:()=>"Compared with the last 1,000 years. Antarctica swings more than the planet: about "+dd(9.4)+" colder at the last ice-age peak, against about "+dd(6.1)+" for the global average.",
+const iceC=chart({id:"iSvg",y:"iY",v:"iV",play:"iPlay",pts:EDC,rev:true,dom:[802000,0],ticks:[800000,600000,400000,200000,0],xt:v=>v===0?"Now":(v/1000)+"k yrs",ann:[[128662,"Warm peak",1],[21000,"Ice age peak",-1]],dur:12000,nid:"iN",
+ note:()=>"Temperature in Antarctica compared with the last 1,000 years (dashed line). Antarctica swings more than the planet: about "+dd(9.4)+" colder at the last ice-age peak, against about "+dd(6.1)+" for the global average.",
  read:k=>{const p=EDC[k];return [p[0]<1000?"Last 1,000 years":(Math.round(p[0]/100)*100).toLocaleString("en-US")+" years ago",sg(p[1])];}});
-const instC=chart({id:"tSvg",y:"tY",v:"tV",play:"tPlay",pts:INST,rev:false,abs:false,dom:[1850,2025],ticks:[1850,1900,1950,2000],xt:v=>String(v),dur:5000,
+const instC=chart({id:"tSvg",y:"tY",v:"tV",play:"tPlay",pts:INST,rev:false,dom:[1850,2025],ticks:[1850,1900,1950,2000],xt:v=>String(v),dur:7000,
  read:k=>[String(INST[k][0]),sg(INST[k][1])]});
 
-function step(){return (bars[1].offsetLeft-bars[0].offsetLeft)||26;}
-function render(i,fromPlay){
- if(i===S)return;S=i;const r=A[i],s=st(r[5]),w=when(r);
- dev.style.setProperty("--sky",SKY[s]);
- $("kp").textContent=r[2]==="Today"?"Today":r[3]+" · "+r[2]+" period";
- $("kx").hidden=!EXT.includes(r[3]);
- $("dBig").firstChild.nodeValue=w[0];$("dUnit").textContent=w[1];$("dSub").textContent=w[2];
- $("tp").textContent=f1(r[5]);
- $("tr").textContent=r[2]==="Today"?"Uncertain by about ±"+dd(0.5):"Likely "+f1(r[4])+" to "+f1(r[6]);
- $("std").style.background=BC[s];$("stn").textContent=SN[s];
- $("mk").style.left=Math.max(0,Math.min(100,gpos(r[5])))+"%";
- const d=r[5]-NOW;
- if(r[2]==="Today"){$("sD").textContent=dd(0);$("sDs").textContent="reference";}else{$("sD").textContent=(d>=0?"+":"−")+dd(Math.abs(d));$("sDs").textContent=Math.abs(d)<0.05?"about the same":d>0?"warmer":"colder";}
- $("sC").textContent=r[7].toLocaleString("en-US");const x=r[7]/426;
- $("sCs").textContent=r[2]==="Today"?"ppm, measured":x>=1.15?"ppm, "+x.toFixed(1)+"× today":x<=0.87?"ppm, below today":"ppm, near today";
- const L=lasted(r);$("sL").textContent=L[0];$("sLs").textContent=L[1];
- $("ico").className="ti ti-"+ICO[r[2]];
- $("iT").textContent=r[2]==="Today"?"Where we are now":"What Earth was like";
- $("iP").textContent=(IS[r[3]]||IP[r[2]]).replace("{LGM}",f1(LGM)).replace("{D}",dd(1.4));
- $("pill").textContent=pillTxt(r);
- bars.forEach((b,k)=>b.classList.toggle("on",k===i));
- chips.forEach((c,j)=>{const e=ERAS[j];c.setAttribute("aria-current",e[2]>=0?String(i>=e[2]&&i<=e[3]):String(ix(e[1])===i));});
- if(!fromPlay&&deepC.g)deepC.set(i);
- try{localStorage.setItem("dt-i",i);}catch(e){}
-}
-function jump(x){track.style.scrollBehavior="auto";track.scrollLeft=x;track.style.scrollBehavior="";}
-function go(i,smooth,fromPlay){i=Math.max(0,Math.min(N-1,i));const sm=smooth&&!RM.matches;if(sm){track.scrollTo({left:i*step(),behavior:"smooth"});clearTimeout(go.t);go.t=setTimeout(()=>render(i),700);}else{jump(i*step());render(i,fromPlay);}}
-let raf=0;
-track.addEventListener("scroll",()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const i=Math.max(0,Math.min(N-1,Math.round(track.scrollLeft/step())));if(i!==S){deepC.stop();render(i);}});},{passive:true});
-track.addEventListener("click",e=>{const b=e.target.closest(".b");if(b)go(+b.dataset.i,true);});
-track.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();go(S-1,true);}else if(e.key==="ArrowRight"){e.preventDefault();go(S+1,true);}else if(e.key==="Home"){e.preventDefault();go(0,true);}else if(e.key==="End"){e.preventDefault();go(N-1,true);}});
-$("prev").onclick=()=>{deepC.stop();go(S-1,true);};$("next").onclick=()=>{deepC.stop();go(S+1,true);};
-$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;deepC.stop();go(ix(ERAS[+c.dataset.j][1]),true);});
-new ResizeObserver(()=>{if(S>=0)jump(S*step());}).observe(track);
+/* birth year */
+const IV=Object.fromEntries(INST);const mean=(a,b)=>{let s=0,n=0;for(let y=a;y<=b;y++)if(IV[y]!=null){s+=IV[y];n++;}return s/n;};
+const top10=[...INST].sort((a,b)=>b[1]-a[1]).slice(0,10).map(p=>p[0]);
+function life(){const y=+$("by").value;$("byo").textContent=y;const d=mean(2021,2025)-mean(y-2,y+2);$("lv").textContent=sg(d);
+ const n=top10.filter(t=>t>=y).length;$("lt").textContent="warmer than around "+y+" (5-year averages). "+(n===10?"All 10 of the warmest years on record came after it.":n+" of the 10 warmest years on record came after it.");}
+$("by").addEventListener("input",life);
 
+/* CO2 scatter */
 const cs=$("cSvg");let ck=N-1,cg=null;
-function drawC(){const W=cs.clientWidth,H=+cs.getAttribute("height");if(!W)return;const L=40,R=14,T=16,B=30,pw=W-L-R,ph=H-T-B;
- const lg=Math.log10,x0=lg(200),x1=lg(4000),y0=9,y1=38,sx=v=>L+(lg(v)-x0)/(x1-x0)*pw,sy=t=>T+(y1-t)/(y1-y0)*ph,f=n=>n.toFixed(1);
- const inv=v=>U==="C"?v:(v-32)/1.8,tk=nice(cv(y0),cv(y1));
- let s=tk.map(v=>{const y=f(sy(inv(v)));return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.09)"/><text x="'+(L-7)+'" y="'+(+y+4)+'" text-anchor="end" class="gt">'+Math.round(v)+'°</text>';}).join("");
- s+=[250,500,1000,2000,4000].map(v=>{const x=sx(v);return '<line x1="'+f(x)+'" x2="'+f(x)+'" y1="'+T+'" y2="'+(T+ph)+'" stroke="rgba(255,255,255,.06)"/><text x="'+f(x)+'" y="'+(H-8)+'" text-anchor="'+(v===4000?"end":"middle")+'" class="gt">'+(v>=1000?(v/1000)+"k":v)+(v===250?" ppm":"")+'</text>';}).join("");
- cg={px:A.map(r=>[sx(r[7]),sy(r[5])])};
- s+=A.map((r,i)=>i===N-1?'':'<circle cx="'+f(cg.px[i][0])+'" cy="'+f(cg.px[i][1])+'" r="5.5" fill="'+BC[st(r[5])]+'" opacity=".9"/>').join("");
- const t=cg.px[N-1];s+='<circle cx="'+f(t[0])+'" cy="'+f(t[1])+'" r="7" fill="#fff" stroke="#0a0e13" stroke-width="2"/><text x="'+f(t[0]+11)+'" y="'+f(t[1]+5)+'" class="ga">2025</text>';
- s+='<circle class="sel" r="11" fill="none" stroke="#fff" stroke-width="2"/>';
+function drawC(){const W=cs.clientWidth,H=+cs.getAttribute("height");if(!W)return;const L=40,R=14,TP=16,B=30,pw=W-L-R,ph=H-TP-B;
+ const lg=Math.log10,x0=lg(200),x1=lg(4000),y0=9,y1=38,sx=v=>L+(lg(v)-x0)/(x1-x0)*pw,sy=t=>TP+(y1-t)/(y1-y0)*ph,f=n=>n.toFixed(1);
+ const tk=nice(cv(y0),cv(y1));
+ let s=tk.map(v=>{const y=f(sy(U==="C"?v:(v-32)/1.8));return '<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.08)"/><text x="'+(L-7)+'" y="'+(+y+4)+'" text-anchor="end" class="gt">'+Math.round(v)+'°</text>';}).join("");
+ s+=[250,500,1000,2000,4000].map(v=>{const x=sx(v);return '<text x="'+f(x)+'" y="'+(H-8)+'" text-anchor="'+(v===4000?"end":"middle")+'" class="gt">'+(v>=1000?(v/1000)+"k":v)+(v===250?" ppm":"")+'</text>';}).join("");
+ cg=A.map(r=>[sx(r[7]),sy(r[5])]);
+ s+=A.map((r,i)=>i===N-1?'':'<circle cx="'+f(cg[i][0])+'" cy="'+f(cg[i][1])+'" r="5.5" fill="'+BC[st(r[5])]+'" opacity=".9"/>').join("");
+ const t=cg[N-1];s+='<circle cx="'+f(t[0])+'" cy="'+f(t[1])+'" r="7" fill="#fff" stroke="#0a0e13" stroke-width="2"/><text x="'+f(t[0]+11)+'" y="'+f(t[1]+5)+'" class="ga">2025</text><circle class="sel" r="11" fill="none" stroke="#fff" stroke-width="2"/>';
  cs.innerHTML=s;setC(ck);}
-function setC(k){if(!cg)return;ck=k;const r=A[k],c=cs.querySelector(".sel");c.setAttribute("cx",cg.px[k][0]);c.setAttribute("cy",cg.px[k][1]);
+function setC(k){if(!cg)return;ck=k;const r=A[k],c=cs.querySelector(".sel");c.setAttribute("cx",cg[k][0]);c.setAttribute("cy",cg[k][1]);
  const w=when(r);$("cY").textContent=r[2]==="Today"?"2025":r[3]+", "+w[0]+" "+w[1];$("cV").textContent=f1(r[5])+" · "+r[7].toLocaleString("en-US")+" ppm";}
-cs.addEventListener("pointerdown",e=>{if(!cg)return;const b=cs.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let k=0,bd=1e9;cg.px.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;k=i;}});setC(k);});
-$("cGo").onclick=()=>{go(ck,false);$("explore").scrollIntoView({behavior:RM.matches?"auto":"smooth"});};
+cs.addEventListener("pointerdown",e=>{if(!cg)return;const b=cs.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let k=0,bd=1e9;cg.forEach((p,i)=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;k=i;}});setC(k);});
+$("cGo").onclick=()=>{go(ck,false);scrollTo("explore");};
 new ResizeObserver(drawC).observe(cs);
 
-function setU(u){U=u;$("uC").setAttribute("aria-pressed",String(u==="C"));$("uF").setAttribute("aria-pressed",String(u==="F"));gl();
+/* units */
+function setU(u){U=u;$("uC").setAttribute("aria-pressed",String(u==="C"));$("uF").setAttribute("aria-pressed",String(u==="F"));
+ $("lg0").textContent=cv(11).toFixed(0)+"°"+U;$("lg1").textContent=cv(36).toFixed(0)+"°"+U;
  $("hf1").textContent=cv(11).toFixed(0)+"–"+cv(36).toFixed(0)+"°"+U;$("hf2").textContent=f1(NOW);$("hf3").textContent="+"+dd(1.4);
  $("if1").textContent="−"+dd(6.1);$("if3").textContent=(U==="C"?"0.5–1.5":"0.9–2.7")+"°"+U;$("nf1").textContent="+"+d2(1.44);$("cf1").textContent="~"+(U==="C"?8:14)+"°"+U;
  $("r1").textContent=d2(0.06);$("r2").textContent=dd(2.1);
- const i=S;S=-1;if(i>=0)render(i);[deepC,iceC,instC].forEach(c=>c.draw());drawC();try{localStorage.setItem("dt-u",u);}catch(e){}}
+ const i=S;S=-1;if(i>=0)render(i);tour(T,false);iceC.draw();instC.draw();drawC();life();day(+$("dsl").value*60,dayEv>=0?dayEv:undefined);
+ try{localStorage.setItem("dt-u",u);}catch(e){}}
 $("uC").onclick=()=>setU("C");$("uF").onclick=()=>setU("F");
 
-const links=[...document.querySelectorAll("#nav a")];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;links.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-current",String(on));if(on){const nv=$("nav");nv.scrollLeft=a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2;}});}});},{rootMargin:"-45% 0px -50% 0px"});
+/* nav */
+const links=[...document.querySelectorAll("#nav a")],nv=$("nav");
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.id;links.forEach(a=>{const on=a.getAttribute("href")==="#"+id;a.setAttribute("aria-current",String(on));if(on)nv.scrollTo({left:a.offsetLeft-nv.clientWidth/2+a.offsetWidth/2,behavior:RM.matches?"auto":"smooth"});});});},{rootMargin:"-40% 0px -55% 0px"});
 document.querySelectorAll("section[id]").forEach(s=>io.observe(s));
 const prog=$("prog");let pr=0;
 addEventListener("scroll",()=>{if(pr)return;pr=requestAnimationFrame(()=>{pr=0;const h=document.documentElement,m=h.scrollHeight-h.clientHeight;prog.style.transform="scaleX("+(m>0?h.scrollTop/m:0)+")";});},{passive:true});
 
 let su="C",si=N-1;
 try{su=localStorage.getItem("dt-u")||"C";const v=parseInt(localStorage.getItem("dt-i"),10);if(v>=0&&v<N)si=v;}catch(e){}
+day(secOf(66),7);
 setU(su);
 requestAnimationFrame(()=>go(si,false));
 }
